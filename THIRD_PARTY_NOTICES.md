@@ -6,8 +6,8 @@ The notched card and button frames (the outline in `src/lib/nine-slice.mjs`
 and the border-image / mask technique in `src/styles/cards.css`) and the
 bento layout of the homepage are adapted from the astro-bento-portfolio
 template. The 3D avatar is based on that template's lotus model, customised
-and re-rendered. `media/avatar/walk-atlas.webp`, the source of the
-walking-avatar sprite sheets, is the template's own render.
+and re-rendered. `media/avatar/walk-atlas.webp`, which the walking-avatar
+sprite sheets are drawn from, is the template's own render.
 
     Copyright (c) 2024 Gianmarco Cavallo and others
     
@@ -29,6 +29,14 @@ walking-avatar sprite sheets, is the template's own render.
     LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
     OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
     WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+## OpenStreetMap (ODbL)
+
+The venue maps on the talk pages (`src/data/maps/`) are drawn from
+OpenStreetMap data, (c) OpenStreetMap contributors, available under the Open
+Database License: https://www.openstreetmap.org/copyright. The credit under
+each map has to stay.
+
 ## Fonts
 
 Cabinet Grotesk and Satoshi (`public/fonts/`) are published by Indian Type

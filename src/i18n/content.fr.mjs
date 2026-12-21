@@ -42,6 +42,7 @@ La conférence se déroule en six parties. D'abord, pourquoi les attaquants vise
 Quatrième partie, l'audit : réduire des centaines d'identités à une courte liste, puis poser cinq questions à chacune. À qui appartient-elle, que peut-elle faire, quand est-elle active, d'où peut-elle être utilisée, et pourquoi existe-t-elle. Cinquième partie, les corrections avec des outils que vous avez déjà : identités managées et fédération d'identité de workload au lieu de secrets stockés, une confiance OIDC bien délimitée, des rôles au moindre privilège, l'accès conditionnel pour les identités de workload, quelques requêtes de détection à planifier, et la sortie de la CI du cluster grâce au GitOps.
 
 Pour finir, un regard sur les agents IA qui tournent désormais dans les pipelines avec le jeton du job, et une courte liste de choses à faire dès lundi.`,
+      venue: { name: "adesso SE, immeuble Prisma", note: "Un immeuble de bureaux en verre avec un grand atrium, juste à côté de la gare de Frankfurt-Niederrad." },
     },
     "containerdays-2026-ebpf": {
       date: "2-4 sept. 2026",

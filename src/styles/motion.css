@@ -79,12 +79,10 @@
   bottom: 0;
   z-index: 95;
   display: none;
-  background-image: var(--walk-sheet);
+  background-image: var(--walk-sheet), var(--trick-sheet);
   background-repeat: no-repeat;
-  image-rendering: pixelated;
   cursor: pointer;
   filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.55));
-  transform-origin: 50% 50%;
   will-change: transform;
   -webkit-tap-highlight-color: transparent;
 }

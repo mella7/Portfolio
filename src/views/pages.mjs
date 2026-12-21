@@ -54,7 +54,32 @@ export function projectsPage() {
 
 const slideSrc = (talk, n, w, ext) => u(`${talk.slidesDir}/${String(n).padStart(2, "0")}-${w}.${ext}`);
 
-export function talksPage() {
+/** The map around a venue. src/client/map.js loads `mapsUrl`/<name>.svg into it. */
+const venueMap = (venue, mapsUrl) => html`<figure class="card map" data-map="${mapsUrl}/${venue.map.name}.svg" data-name="${venue.name}">
+  <div class="map__view" data-map-view tabindex="0" role="group" aria-label="${t("pages.talks.map", venue.name)}">
+    <p class="map__failed">${t("pages.talks.mapFailed")}</p>
+  </div>
+  <div class="map__zoom">
+    <button class="btn btn--sm" type="button" data-map-in aria-label="${t("pages.talks.mapIn")}" title="${t("pages.talks.mapIn")}">+</button>
+    <button class="btn btn--sm" type="button" data-map-out aria-label="${t("pages.talks.mapOut")}" title="${t("pages.talks.mapOut")}">−</button>
+    <button class="btn btn--sm" type="button" data-map-home aria-label="${t("pages.talks.mapHome")}" title="${t("pages.talks.mapHome")}">◎</button>
+  </div>
+  <figcaption class="map__foot">
+    <span class="map__hint">${t("pages.talks.mapHint")}</span>
+    <a ${linkAttrs("https://www.openstreetmap.org/copyright")}>© OpenStreetMap contributors</a>
+  </figcaption>
+</figure>`;
+
+const directions = ({ name, address }) =>
+  button({
+    label: t("pages.talks.mapOpen"),
+    href: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${name}, ${address}`)}`,
+    iconName: "arrow",
+    variant: "btn--sm",
+  });
+
+export function talksPage(mapsUrl) {
+  const places = C.talks.filter((talk) => talk.venue?.map);
   return page(html`
     ${pageHead({
       eyebrow: t("pages.talks.eyebrow"),
@@ -66,10 +91,12 @@ export function talksPage() {
       ${C.talks.map(
         (talk) => html`<a class="card tcard reveal" href="${u(`/talks/${talk.slug}/`)}" data-tilt>
           <div class="tcard__cover">
-            <picture>
-              <source type="image/avif" srcset="${slideSrc(talk, 1, 960, "avif")}">
-              <img src="${slideSrc(talk, 1, 960, "webp")}" alt="${t("pages.talks.firstSlide", talk.shortTitle)}" width="960" height="540" loading="lazy" decoding="async">
-            </picture>
+            ${talk.banner
+              ? picture(talk.banner, { alt: t("pages.talks.banner", talk.event), sizes: "(min-width: 820px) 560px, 100vw" })
+              : html`<picture>
+                <source type="image/avif" srcset="${slideSrc(talk, 1, 960, "avif")}">
+                <img src="${slideSrc(talk, 1, 960, "webp")}" alt="${t("pages.talks.firstSlide", talk.shortTitle)}" width="960" height="540" loading="lazy" decoding="async">
+              </picture>`}
           </div>
           <div class="tcard__body">
             <p class="eyebrow">${talk.date} · ${talk.location}</p>
@@ -80,10 +107,26 @@ export function talksPage() {
           </div>
         </a>`,
       )}
-    </div>`);
+    </div>
+    ${places.length
+      ? html`<section class="places">
+          <h2 class="places__title">${t("pages.talks.where")}</h2>
+          <div class="places__list">
+            ${places.map(
+              (talk) => html`<div class="place">
+                ${venueMap(talk.venue, mapsUrl)}
+                <p class="eyebrow">${talk.event} · ${talk.date}</p>
+                <h3 class="place__name">${talk.venue.name}</h3>
+                <p class="place__address">${talk.venue.address}</p>
+                ${directions(talk.venue)}
+              </div>`,
+            )}
+          </div>
+        </section>`
+      : ""}`);
 }
 
-export function talkPage(talk) {
+export function talkPage(talk, mapsUrl) {
   const SIZES = "(min-width: 1024px) 1000px, 100vw";
   const srcset = (ext) => `${slideSrc(talk, 1, 960, ext)} 960w, ${slideSrc(talk, 1, 1600, ext)} 1600w`;
   return page(html`
@@ -119,8 +162,12 @@ export function talkPage(talk) {
     <div class="prose">
       <h2>${t("pages.talks.abstract")}</h2>
       ${talk.abstract.split(/\n\n+/).map((para) => html`<p>${para}</p>`)}
-      ${talk.venue ? html`<h2>${t("pages.talks.venue")}</h2><p><b>${talk.venue.name}</b>, ${talk.venue.address}. ${talk.venue.note ?? ""}</p>` : ""}
+      ${talk.venue ? html`<h2 id="venue">${t("pages.talks.venue")}</h2><p><b>${talk.venue.name}</b>, ${talk.venue.address}. ${talk.venue.note ?? ""}</p>` : ""}
+    </div>
+    ${talk.venue?.map ? venueMap(talk.venue, mapsUrl) : ""}
+    <div class="prose">
       <div class="btns">
+        ${talk.venue ? directions(talk.venue) : ""}
         ${talk.eventUrl ? button({ label: talk.event, href: talk.eventUrl, iconName: "arrow", variant: "btn--sm" }) : ""}
         ${button({ label: t("pages.talks.invite"), href: "/#contact", iconName: "mail", variant: "btn--sm" })}
       </div>
@@ -193,7 +240,7 @@ export function blogPage(posts) {
       ${posts.map(
         (post) => html`<li class="reveal">
           <a class="card bcard" href="${u(`/blog/${post.id}/`)}">
-            <p class="eyebrow">${longDate(post.date)} · ${t("pages.blog.minutes", post.minutes)}</p>
+            <p class="eyebrow">${longDate(post.date)}${post.minutes ? ` · ${t("pages.blog.minutes", post.minutes)}` : ""}</p>
             <h2 class="bcard__title">${post.title}</h2>
             <p>${post.description}</p>
             <span class="card__arrow">${icon("arrow")}</span>
@@ -207,7 +254,7 @@ export function postPage(post) {
   return page(
     html`
     <p class="crumb"><a href="${u("/blog/")}">${icon("back")} ${t("pages.blog.all")}</a></p>
-    ${pageHead({ eyebrow: html`${longDate(post.date)} · ${t("pages.blog.minutes", post.minutes)}`, title: post.title, lead: post.description })}
+    ${pageHead({ eyebrow: html`${longDate(post.date)}${post.minutes ? ` · ${t("pages.blog.minutes", post.minutes)}` : ""}`, title: post.title, lead: post.description })}
     ${tags(post.categories)}
     ${post.lang !== lang ? englishNote("pages.blog.englishNote") : ""}
     <article class="prose"${post.lang !== lang ? raw(` lang="${post.lang}"`) : ""}>

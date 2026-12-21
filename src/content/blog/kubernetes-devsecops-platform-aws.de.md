@@ -9,4 +9,4 @@ auf AWS baut: EKS mit Terraform bereitgestellt, CI/CD über GitHub Actions,
 GitOps-Delivery mit ArgoCD und Security-Kontrollen, die direkt in die
 Pipeline eingebaut sind statt nachträglich angeflanscht.
 
-[Den ganzen Artikel auf Medium lesen (Englisch)](https://medium.com/@mellahmohamedali/building-a-secure-kubernetes-devsecops-platform-on-aws-terraform-github-actions-argocd-eks-a28bf8cb9e48)
+[Den ganzen Artikel auf Medium lesen (Englisch)](https://medium.com/@mella7/building-a-secure-kubernetes-devsecops-platform-on-aws-terraform-github-actions-argocd-eks-a28bf8cb9e48)

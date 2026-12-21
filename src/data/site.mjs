@@ -25,7 +25,7 @@ export const SITE = {
     email: "med.ali@mella7.me",
     github: "https://github.com/mella7",
     linkedin: "https://www.linkedin.com/in/MellahMedAli/",
-    medium: "https://medium.com/@mellahmohamedali",
+    medium: "https://medium.com/@mella7",
     repo: "https://github.com/mella7/Portfolio",
   },
   resume: [
@@ -60,7 +60,7 @@ export const SITE = {
   // The walking avatar. The sheets are built by scripts/walker.py, one per
   // accent colour: public/avatar-walk-<theme>.webp. Set to null to remove it.
   companion: {
-    cell: [80, 130], // size of one frame in pixels
+    cell: [80, 130], // size of one frame on screen; the sheets hold twice that
     cols: 13,
     rows: 4,
     clips: {
@@ -69,6 +69,28 @@ export const SITE = {
       sit: { offset: 20, frames: 8, fps: 6 },
       wave: { offset: 28, frames: 16, fps: 13 },
       sitDown: { offset: 44, frames: 8, fps: 11 },
+    },
+    // The tricks sheet, public/avatar-tricks-<theme>.webp. `middle` is where
+    // the middle of the body sits, in % of the cell: flips turn round it.
+    // The timing is in src/client/companion.js.
+    tricks: {
+      cell: [120, 150],
+      cols: 12,
+      rows: 7,
+      middle: 55.2,
+      clips: {
+        dip: { offset: 0, frames: 6 },
+        air: { offset: 6, frames: 5 },
+        land: { offset: 11, frames: 5 },
+        flip: { offset: 16, frames: 7 },
+        kickUp: { offset: 23, frames: 6 },
+        hands: { offset: 29, frames: 8 },
+        headspin: { offset: 37, frames: 12 },
+        skate: { offset: 49, frames: 12 },
+        kick: { offset: 61, frames: 11 },
+        dance: { offset: 72, frames: 9 },
+        code: { offset: 81, frames: 3 },
+      },
     },
   },
   visitedCountries: [

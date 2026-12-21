@@ -42,6 +42,7 @@ Der Vortrag hat sechs Teile. Erstens: warum Angreifer es auf Pipelines abgesehen
 Viertens: die Prüfung. Hunderte Identitäten auf eine kurze Liste eingrenzen und jeder davon fünf Fragen stellen: Wem gehört sie, was darf sie, wann ist sie aktiv, von wo aus kann sie genutzt werden, und warum gibt es sie. Fünftens: die Behebung mit Mitteln, die man schon hat. Managed Identities und Workload Identity Federation statt gespeicherter Secrets, eng gefasstes OIDC-Vertrauen, Rollen nach dem Least-Privilege-Prinzip, Conditional Access für Workload-Identitäten, ein paar Erkennungsabfragen, die man einplanen sollte, und CI mit GitOps aus dem Cluster herausholen.
 
 Zum Schluss geht es um KI-Agenten, die inzwischen mit dem Token des Jobs in Pipelines laufen, und um eine kurze Liste mit Dingen für Montag.`,
+      venue: { name: "adesso SE, Prisma-Gebäude", note: "Ein gläsernes Bürogebäude mit großem Atrium, direkt am Bahnhof Frankfurt-Niederrad." },
     },
     "containerdays-2026-ebpf": {
       date: "2.-4. Sep. 2026",

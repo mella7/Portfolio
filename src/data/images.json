@@ -1,4 +1,14 @@
 {
+ "banners/containerdays-2026-ebpf": {
+  "w": 1600,
+  "h": 900,
+  "widths": [
+   480,
+   960,
+   1600
+  ],
+  "lqip": "data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAAAQBACdASoUAAsAPu1iqU2ppaOiMAgBMB2JbACdMoRwACnai1r612w9OAD+mFVKaaQUvNZ0VhE8oMe9KEiT5ktQRVmYkBOIIdXA+4dizSSYI3JoGLgx79f4F9pvKT6bg1zdfu0gB62lo2RpQAA="
+ },
  "moments/certificate-handover": {
   "w": 1600,
   "h": 2133,

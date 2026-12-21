@@ -3,11 +3,12 @@
 
     pip install --upgrade pillow      # needs Pillow 11.2+ (AVIF support)
     python3 scripts/images.py         # everything
-    python3 scripts/images.py moments # one group: moments, projects, slides, certs
+    python3 scripts/images.py moments # one group: moments, projects, banners, slides, certs
 
 Sources (not served):
     media/moments/<name>.<jpg|png|webp>   photos for the slideshow and /moments
     media/projects/<name>.<...>           project screenshots
+    media/banners/<name>.<...>            talk banners, 16:9
     media/certs/<name>.png                certification badges
     public/talks/slides/<slug>.pdf        talk decks
 
@@ -15,6 +16,7 @@ Output (served):
     public/moments/<name>-<width>.avif|webp   480 / 960 / 1600 wide
     public/thumbs/moment-<name>.webp          168x168 square for the cards
     public/projects/<name>-<width>.avif|webp  480 / 960 wide
+    public/banners/<name>-<width>.avif|webp   480 / 960 / 1600 wide
     public/talks/slides/<slug>/NN-<width>.avif|webp   960 / 1600 wide
     public/certs/<name>.webp                  192x192
     src/data/images.json   sizes + a tiny blurred placeholder per photo
@@ -131,6 +133,11 @@ def main(groups: set[str]) -> None:
                 old.unlink()
             meta = {k: v for k, v in meta.items() if not k.startswith("projects/")}
             jobs += [pool.submit(responsive, "projects", p, (480, 960)) for p in sources(MEDIA / "projects")]
+        if "banners" in groups:
+            for old in (PUBLIC / "banners").glob("*.*"):
+                old.unlink()
+            meta = {k: v for k, v in meta.items() if not k.startswith("banners/")}
+            jobs += [pool.submit(responsive, "banners", p, (480, 960, 1600)) for p in sources(MEDIA / "banners")]
         for job in jobs:
             key, info = job.result()
             meta[key] = info
@@ -146,7 +153,7 @@ def main(groups: set[str]) -> None:
 
 
 if __name__ == "__main__":
-    all_groups = {"moments", "projects", "slides", "certs"}
+    all_groups = {"moments", "projects", "banners", "slides", "certs"}
     asked = set(sys.argv[1:]) or all_groups
     unknown = asked - all_groups
     if unknown:

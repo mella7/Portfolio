@@ -44,6 +44,21 @@ export const talks = [
     tags: ["Identity", "CI/CD", "Workload identity", "Entra ID"],
     photo: "moments/cloud-identity-summit-talk",
     thumbs: [1, 4, 9, 14, 22, 31, 40, 52],
+    venue: {
+      name: "adesso SE, Prisma building",
+      address: "Hahnstrasse 55, 60528 Frankfurt am Main, Germany",
+      note: "A glass office building with a large atrium, right next to Frankfurt-Niederrad station.",
+      // Where the map is centred, and the OpenStreetMap ids of the venue's
+      // buildings. After a change here run: node scripts/maps.mjs
+      map: {
+        name: "frankfurt-prisma",
+        lat: 50.08,
+        lon: 8.63475,
+        buildings: [22985992],
+        street: "Hahnstraße",
+        water: [{ name: "Main", lat: 50.0892, lon: 8.627, angle: 4 }],
+      },
+    },
   },
   {
     slug: "containerdays-2026-ebpf",
@@ -60,11 +75,21 @@ export const talks = [
     pdf: "/talks/slides/containerdays-2026-ebpf.pdf",
     tags: ["eBPF", "Tetragon", "Runtime security", "Kubernetes"],
     photo: "moments/containerdays-stage",
+    banner: "banners/containerdays-2026-ebpf", // the cover on /talks/ and in link previews; the first slide without it
     thumbs: [1, 3, 8, 14, 20, 27, 35, 44],
     venue: {
       name: "Schuppen 52",
       address: "Australiastrasse 52, 20457 Hamburg, Germany",
       note: "A heritage-protected former cargo shed in the Port of Hamburg, built between 1908 and 1912.",
+      map: {
+        name: "hamburg-schuppen-52",
+        lat: 53.52995,
+        lon: 9.9959,
+        buildings: [23512103, 1578553791],
+        street: "Australiastraße",
+        hideLabels: ["Kleiner Grasbrook"], // sits on top of the street name
+        water: [{ name: "Norderelbe", lat: 53.5362, lon: 9.996, angle: 12 }],
+      },
     },
   },
 ];

@@ -64,6 +64,7 @@ function generatedCss() {
         "--a-light": t.light,
         "--sheet": `url("${BASE}/avatar-spin-${t.id}.webp")`,
         "--walk-sheet": `url("${BASE}/avatar-walk-${t.id}.webp")`,
+        "--trick-sheet": `url("${BASE}/avatar-tricks-${t.id}.webp")`,
         // Painted frame with an accent outline, for browsers without mask-border.
         "--ns-image-hover": frame("dark", t.accent),
       }),
@@ -86,6 +87,9 @@ const hash = createHash("sha256");
 hash.update(css);
 for (const f of clientFiles) hash.update(read(SRC, "client", f));
 hash.update(read(SRC, "data", "world.json"));
+const MAPS = join(SRC, "data", "maps"); // drawn by scripts/maps.mjs
+const mapFiles = readdirSync(MAPS).filter((f) => f.endsWith(".svg"));
+for (const f of mapFiles) hash.update(read(MAPS, f));
 const version = hash.digest("hex").slice(0, 10);
 
 // Everything under /assets/<version>/ can be cached forever: a change to any
@@ -96,6 +100,7 @@ const assets = {
   boot: u(`${assetDir}/js/boot.js`),
   js: u(`${assetDir}/js/main.js`),
 };
+const mapsUrl = u(`${assetDir}/maps`);
 
 // ------------------------------------------------------------------- globe
 // Country outlines for the globe on /travel, cut down to what it needs:
@@ -143,7 +148,9 @@ function readPost(file, fallback = {}) {
       date: merged.pubDate,
       link: merged.link,
       categories: Array.isArray(merged.categories) ? merged.categories : [],
-      minutes: readingMinutes(body),
+      // For an article that lives elsewhere, the length of the note here says
+      // nothing about it: `minutes` in the front matter does, or no label.
+      minutes: merged.minutes ? Number(merged.minutes) : merged.link ? null : readingMinutes(body),
       html: renderMarkdown(body),
     },
   };
@@ -212,8 +219,8 @@ const termDataFor = () => ({
 const pagesFor = () => [
   { path: "/", home: true, title: SITE.title, description: C.site.description, body: homePage(), jsonLd: homeJsonLd() },
   { path: "/projects/", title: t("nav.projects"), description: t("pages.projects.description"), body: P.projectsPage() },
-  { path: "/talks/", title: t("nav.talks"), description: t("pages.talks.description"), body: P.talksPage() },
-  ...C.talks.map((talk) => ({ path: `/talks/${talk.slug}/`, title: talk.shortTitle, description: talk.description, body: P.talkPage(talk), image: `${talk.slidesDir}/01-1600.webp` })),
+  { path: "/talks/", title: t("nav.talks"), description: t("pages.talks.description"), body: P.talksPage(mapsUrl) },
+  ...C.talks.map((talk) => ({ path: `/talks/${talk.slug}/`, title: talk.shortTitle, description: talk.description, body: P.talkPage(talk, mapsUrl), image: talk.banner ? `/${talk.banner}-1600.webp` : `${talk.slidesDir}/01-1600.webp` })),
   { path: "/certifications/", title: t("nav.certs"), description: t("pages.certs.description"), body: P.certificationsPage() },
   { path: "/moments/", title: t("nav.moments"), description: t("pages.moments.description"), body: P.momentsPage() },
   { path: "/blog/", title: t("nav.blog"), description: t("pages.blog.description"), body: P.blogPage(postsByLang[lang]) },
@@ -234,6 +241,7 @@ if (statsAccess?.api) cpSync(join(ROOT, "server", "dashboard"), join(DIST, "stat
 
 write(`${assetDir}/site.css`, css);
 write(`${assetDir}/world.json`, worldData);
+for (const f of mapFiles) write(`${assetDir}/maps/${f}`, read(MAPS, f));
 for (const f of clientFiles) write(`${assetDir}/js/${f}`, read(SRC, "client", f));
 
 const sitemap = [];

@@ -13,6 +13,7 @@ import { initSlideViewers } from "./slides.js";
 import { initLightbox } from "./lightbox.js";
 import { initCompanion } from "./companion.js";
 import { initGlobe } from "./globe.js";
+import { initMaps } from "./map.js";
 import { initAnalytics } from "./analytics.js";
 
 const steps = [
@@ -28,6 +29,7 @@ const steps = [
   initLightbox,
   initCompanion,
   initGlobe,
+  initMaps,
   initAnalytics,
 ];
 
