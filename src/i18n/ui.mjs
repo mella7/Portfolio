@@ -34,6 +34,7 @@ const en = {
 
   home: {
     goToForm: "Go to the form ↓",
+    lookingForJob: "Looking for a job",
     hi: "Hi, I'm",
     downloadResume: "Download resume",
     avatar: (name) => `3D avatar of ${name}, floating cross-legged. It turns to follow the pointer.`,
@@ -72,7 +73,8 @@ const en = {
       title: "Built from scratch to understand it.",
       code: "Code",
       demo: "Demo",
-      all: (n) => `That's all ${n}`,
+      live: "Live demo",
+      all: (shown, n) => `${shown} of ${n}`,
       allProjects: "All projects",
       full: "With full descriptions and stacks.",
       screenshot: (name) => `${name} screenshot`,
@@ -111,10 +113,11 @@ const en = {
     projects: {
       eyebrow: "Projects",
       title: "Things I built to understand how they work.",
-      lead: "Operators, container networking and provisioning tools, plus earlier security projects. Each one links to its code.",
+      lead: "Operators, runtime security, container networking and two student projects I came back to and rebuilt. Each one links to its code.",
       allRepos: "All repositories",
       viewCode: "View the code",
       watchDemo: "Watch the demo",
+      liveDemo: "Try the live demo",
       description: "Kubernetes operators, container networking, provisioning tools and security projects by Mohamed Ali Mellah.",
     },
     talks: {
@@ -175,9 +178,11 @@ const en = {
     travel: {
       eyebrow: "Travel",
       title: (n) => `${n} countries so far.`,
-      lead: "Conferences, competitions and exchange semesters took me further than I planned. Drag the globe to turn it, or pick a country.",
+      lead: "Conferences, competitions and exchange semesters took me further than I planned. Pick a country and the globe takes you there.",
+      hint: "Drag to turn, click and scroll to zoom",
+      hintTouch: "Drag to turn, pinch to zoom",
       globe: "A globe with the countries I have visited highlighted. Drag it or use the arrow keys to turn it.",
-      failed: "The globe could not load. The countries are listed below.",
+      failed: "The globe could not load. The countries are in the list.",
       description: (n) => `${n} countries visited so far. Drag the globe to spin it.`,
     },
     privacy: {
@@ -255,6 +260,7 @@ const fr = {
 
   home: {
     goToForm: "Aller au formulaire ↓",
+    lookingForJob: "En recherche d'emploi",
     hi: "Bonjour, je suis",
     downloadResume: "Télécharger le CV",
     avatar: (name) => `Avatar 3D de ${name}, assis en tailleur dans les airs. Il suit le pointeur du regard.`,
@@ -293,7 +299,8 @@ const fr = {
       title: "Construit de zéro pour vraiment comprendre.",
       code: "Code",
       demo: "Démo",
-      all: (n) => `Les ${n} projets`,
+      live: "Démo en ligne",
+      all: (shown, n) => `${shown} sur ${n}`,
       allProjects: "Tous les projets",
       full: "Avec les descriptions complètes et les stacks.",
       screenshot: (name) => `Capture d'écran de ${name}`,
@@ -332,10 +339,11 @@ const fr = {
     projects: {
       eyebrow: "Projets",
       title: "Ce que j'ai construit pour comprendre comment ça marche.",
-      lead: "Des opérateurs, du réseau de conteneurs et des outils de provisioning, plus des projets sécurité plus anciens. Chacun renvoie vers son code.",
+      lead: "Des opérateurs, de la sécurité à l'exécution, du réseau de conteneurs et deux projets d'étudiant que j'ai repris et refaits. Chacun renvoie vers son code.",
       allRepos: "Tous les dépôts",
       viewCode: "Voir le code",
       watchDemo: "Voir la démo",
+      liveDemo: "Essayer la démo en ligne",
       description: "Opérateurs Kubernetes, réseau de conteneurs, outils de provisioning et projets sécurité de Mohamed Ali Mellah.",
     },
     talks: {
@@ -396,9 +404,11 @@ const fr = {
     travel: {
       eyebrow: "Voyages",
       title: (n) => `${n} pays pour l'instant.`,
-      lead: "Les conférences, les compétitions et les semestres d'échange m'ont emmené plus loin que prévu. Faites tourner le globe ou choisissez un pays.",
+      lead: "Les conférences, les compétitions et les semestres d'échange m'ont emmené plus loin que prévu. Choisissez un pays et le globe vous y emmène.",
+      hint: "Glisser pour tourner, cliquer puis défiler pour zoomer",
+      hintTouch: "Glisser pour tourner, pincer pour zoomer",
       globe: "Un globe où les pays que j'ai visités sont mis en avant. Faites-le tourner à la souris ou avec les flèches du clavier.",
-      failed: "Le globe n'a pas pu se charger. Les pays sont listés plus bas.",
+      failed: "Le globe n'a pas pu se charger. Les pays sont dans la liste.",
       description: (n) => `${n} pays visités pour l'instant. Faites tourner le globe.`,
     },
     privacy: {
@@ -475,6 +485,7 @@ const de = {
 
   home: {
     goToForm: "Zum Formular ↓",
+    lookingForJob: "Auf Jobsuche",
     hi: "Hallo, ich bin",
     downloadResume: "Lebenslauf herunterladen",
     avatar: (name) => `3D-Avatar von ${name}, im Schneidersitz schwebend. Er folgt dem Mauszeiger mit dem Blick.`,
@@ -513,7 +524,8 @@ const de = {
       title: "Von Grund auf gebaut, um es wirklich zu verstehen.",
       code: "Code",
       demo: "Demo",
-      all: (n) => `Alle ${n} Projekte`,
+      live: "Live-Demo",
+      all: (shown, n) => `${shown} von ${n}`,
       allProjects: "Alle Projekte",
       full: "Mit ausführlicher Beschreibung und Stack.",
       screenshot: (name) => `Screenshot von ${name}`,
@@ -552,10 +564,11 @@ const de = {
     projects: {
       eyebrow: "Projekte",
       title: "Was ich gebaut habe, um zu verstehen, wie es funktioniert.",
-      lead: "Operatoren, Container-Networking und Provisioning-Tools, dazu ältere Security-Projekte. Jedes verlinkt auf seinen Code.",
+      lead: "Operatoren, Runtime-Security, Container-Networking und zwei Studienprojekte, die ich neu gebaut habe. Jedes verlinkt auf seinen Code.",
       allRepos: "Alle Repositories",
       viewCode: "Zum Code",
       watchDemo: "Demo ansehen",
+      liveDemo: "Live-Demo ausprobieren",
       description: "Kubernetes-Operatoren, Container-Networking, Provisioning-Tools und Security-Projekte von Mohamed Ali Mellah.",
     },
     talks: {
@@ -616,9 +629,11 @@ const de = {
     travel: {
       eyebrow: "Reisen",
       title: (n) => `${n} Länder bisher.`,
-      lead: "Konferenzen, Wettbewerbe und Austauschsemester haben mich weiter gebracht als geplant. Ziehen Sie am Globus, um ihn zu drehen, oder wählen Sie ein Land.",
+      lead: "Konferenzen, Wettbewerbe und Austauschsemester haben mich weiter gebracht als geplant. Wählen Sie ein Land, und der Globus bringt Sie hin.",
+      hint: "Ziehen zum Drehen, klicken und scrollen zum Zoomen",
+      hintTouch: "Ziehen zum Drehen, zwei Finger zum Zoomen",
       globe: "Ein Globus, auf dem die Länder markiert sind, die ich besucht habe. Mit der Maus oder den Pfeiltasten drehen.",
-      failed: "Der Globus konnte nicht geladen werden. Die Länder stehen unten in der Liste.",
+      failed: "Der Globus konnte nicht geladen werden. Die Länder stehen in der Liste.",
       description: (n) => `${n} Länder bisher besucht. Den Globus mit der Maus drehen.`,
     },
     privacy: {

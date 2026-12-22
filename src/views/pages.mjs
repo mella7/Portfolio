@@ -42,6 +42,7 @@ export function projectsPage() {
             ${tags(p.stack)}
             <div class="btns">
               ${button({ label: t("pages.projects.viewCode"), href: p.repo, iconName: "arrow", variant: "btn--solid btn--sm" })}
+              ${p.live ? button({ label: t("pages.projects.liveDemo"), href: p.live, iconName: "arrow", variant: "btn--sm" }) : ""}
               ${p.demo ? button({ label: t("pages.projects.watchDemo"), href: p.demo, iconName: "arrow", variant: "btn--sm" }) : ""}
             </div>
           </div>
@@ -273,22 +274,26 @@ export function postPage(post) {
  */
 export function travelPage(worldUrl, worldNames = []) {
   return page(
-    html`
-    ${pageHead({
-      eyebrow: t("pages.travel.eyebrow"),
-      title: t("pages.travel.title", SITE.visitedCountries.length),
-      lead: t("pages.travel.lead"),
-    })}
-    <div class="globe" data-globe data-world="${worldUrl}" data-visited="${JSON.stringify(SITE.visitedCountries)}" data-names="${JSON.stringify(countryNames(worldNames))}">
-      <canvas class="globe__canvas" tabindex="0" role="img" aria-label="${t("pages.travel.globe")}"></canvas>
-      <p class="globe__tip" data-globe-tip hidden></p>
-      <p class="globe__failed dim">${t("pages.travel.failed")}</p>
-    </div>
-    <ol class="countries">
-      ${SITE.visitedCountries.map(
-        (name, i) => html`<li><button class="country" type="button" data-country="${name}"><span class="mono dim">${String(i + 1).padStart(2, "0")}</span>${countryName(name)}</button></li>`,
-      )}
-    </ol>`,
+    html`<div class="travel">
+      <div class="travel__side">
+        ${pageHead({
+          eyebrow: t("pages.travel.eyebrow"),
+          title: t("pages.travel.title", SITE.visitedCountries.length),
+          lead: t("pages.travel.lead"),
+        })}
+        <ul class="countries">
+          ${SITE.visitedCountries.map(
+            (name) => html`<li><button class="country" type="button" data-country="${name}">${countryName(name)}</button></li>`,
+          )}
+        </ul>
+      </div>
+      <div class="globe" data-globe data-world="${worldUrl}" data-visited="${JSON.stringify(SITE.visitedCountries)}" data-names="${JSON.stringify(countryNames(worldNames))}">
+        <canvas class="globe__canvas" tabindex="0" role="img" aria-label="${t("pages.travel.globe")}"></canvas>
+        <p class="globe__hint"><span class="for-mouse">${t("pages.travel.hint")}</span><span class="for-touch">${t("pages.travel.hintTouch")}</span></p>
+        <p class="globe__tip" data-globe-tip hidden></p>
+        <p class="globe__failed dim">${t("pages.travel.failed")}</p>
+      </div>
+    </div>`,
   );
 }
 

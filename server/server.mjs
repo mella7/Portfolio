@@ -41,7 +41,7 @@ import { fileURLToPath } from "node:url";
 import { BOT, MAX_BODY, describeAgent, firstLanguage, parseHit, qrCode, qrHit, qrRedirect } from "./core.mjs";
 import { loadEnv } from "./env.mjs";
 import { lastTelegramResult, notifySettings, sendTelegram, startNotifier, telegramConfig, telegramProblem } from "./notify.mjs";
-import { summarise } from "./stats.mjs";
+import { dashboard } from "./stats.mjs";
 
 loadEnv(); // settings from .env, if present
 
@@ -312,7 +312,7 @@ async function handleStats(request, response, url) {
   const days = Math.min(365, Math.max(1, Number(url.searchParams.get("days")) || 30));
   const settings = notifySettings();
   json(response, 200, {
-    ...summarise(loadHits(Date.now() - days * 86_400_000), days),
+    ...dashboard(loadHits(Date.now() - (days > 90 ? 1 : 2) * days * 86_400_000), days),
     telegram: { problem: telegramProblem(), last: lastTelegramResult(), newVisitors: settings.newVisitors, everyDays: settings.everyDays, lastSummary: null },
   });
 }

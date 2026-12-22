@@ -52,7 +52,7 @@ export const SITE = {
   // lives on the server as STATS_TOKEN.
   statsCommand: "iamroot",
   // Visitor statistics. The site sends anonymous page views and events to
-  // this URL (see server/server.mjs and README "Visitor statistics").
+  // this URL (see server/server.mjs).
   //   "/api/hit"                      the site is served by server/server.mjs
   //   "https://stats.example.com/api/hit"   the server runs on another host
   //   ""                              statistics off

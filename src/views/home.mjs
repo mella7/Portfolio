@@ -4,7 +4,7 @@ import { html, raw } from "../lib/html.mjs";
 import { SITE, THEMES } from "../data/site.mjs";
 import { C, lang, t, shortDate } from "../i18n/index.mjs";
 import { u, icon, button, picture, photoMeta, tags, sectionHead, moreLink, linkAttrs } from "./parts.mjs";
-import { coverArt } from "./covers.mjs";
+import { outputCover } from "./covers.mjs";
 import { resumeFor } from "./layout.mjs";
 
 // ------------------------------------------------------------------ bento
@@ -14,6 +14,7 @@ function introCard() {
   return html`<section class="card card--intro">
     <div class="intro__text">
       <p class="card__label mono">whoami</p>
+      <p class="intro__open"><a href="#contact">${t("home.lookingForJob")}</a></p>
       <h1 class="intro__title">${before}<em>${accent}</em>${after}</h1>
       <p>${t("home.hi")} <b>${SITE.author.fullName}</b>, ${C.intro.afterName}</p>
       <p>${C.intro.paragraphs[1]}</p>
@@ -224,12 +225,13 @@ function highlightsSection() {
 }
 
 export function projectCover(project, sizes = "400px") {
-  if (project.cover.art) return coverArt(project.cover.art);
+  if (project.cover.output) return outputCover(project.cover.output);
   return picture(project.cover.image, { alt: t("home.projectsSection.screenshot", project.name), sizes });
 }
 
 function projectsSection() {
-  const total = String(C.projects.length).padStart(2, "0");
+  const shown = C.projects.slice(0, C.HOME_PROJECTS);
+  const total = String(shown.length).padStart(2, "0");
   return html`<section class="hz" id="projects" data-section="Projects">
     <div class="hz__in">
       <div class="wrap hz__head">
@@ -241,25 +243,26 @@ function projectsSection() {
       </div>
       <div class="hz__scroller">
         <div class="hz__track" id="hz-track">
-          ${C.projects.map(
+          ${shown.map(
             (p) => html`<article class="pc">
               <a class="pc__cover" href="${u(`/projects/#${p.slug}`)}" tabindex="-1" aria-hidden="true">
                 ${projectCover(p)}
-                <span class="pc__year">${p.year}</span>
               </a>
               <div class="pc__body">
+                <p class="pc__year">${p.year}</p>
                 <h3 class="pc__title"><a href="${u(`/projects/#${p.slug}`)}">${p.name}</a></h3>
                 <p>${p.description}</p>
                 ${tags(p.stack.slice(0, 3))}
                 <p class="pc__links">
                   <a class="more" ${linkAttrs(p.repo)}>${t("home.projectsSection.code")} ${icon("arrow")}</a>
+                  ${p.live ? html`<a class="more" ${linkAttrs(p.live)}>${t("home.projectsSection.live")} ${icon("arrow")}</a>` : ""}
                   ${p.demo ? html`<a class="more" ${linkAttrs(p.demo)}>${t("home.projectsSection.demo")} ${icon("arrow")}</a>` : ""}
                 </p>
               </div>
             </article>`,
           )}
           <a class="pc pc--end" href="${u("/projects/")}">
-            <p class="eyebrow">${t("home.projectsSection.all", C.projects.length)}</p>
+            <p class="eyebrow">${t("home.projectsSection.all", shown.length, C.projects.length)}</p>
             <h3 class="pc__title">${t("home.projectsSection.allProjects")} ${icon("arrow")}</h3>
             <p>${t("home.projectsSection.full")}</p>
           </a>

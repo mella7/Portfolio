@@ -8,7 +8,7 @@
 import { createHash, timingSafeEqual } from "node:crypto";
 
 import { telegramConfig, telegramProblem } from "../../server/notify.mjs";
-import { summarise } from "../../server/stats.mjs";
+import { dashboard } from "../../server/stats.mjs";
 import { DAY, json, limiter, loadHits, statsStore, telegram, telegramStatus } from "../lib/stats-store.mjs";
 
 const allowTry = limiter(10);
@@ -41,8 +41,8 @@ export default async (request, context) => {
 
   const days = Math.min(365, Math.max(1, Number(new URL(request.url).searchParams.get("days")) || 30));
   try {
-    const [hits, status] = await Promise.all([loadHits(store, Date.now() - days * DAY), telegramStatus(store)]);
-    return json(200, { ...summarise(hits, days), telegram: status });
+    const [hits, status] = await Promise.all([loadHits(store, Date.now() - (days > 90 ? 1 : 2) * days * DAY), telegramStatus(store)]);
+    return json(200, { ...dashboard(hits, days), telegram: status });
   } catch (error) {
     console.error("stats:", error.message);
     return json(500, { error: "Could not read the statistics. Check the function log on Netlify." });

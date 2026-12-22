@@ -308,7 +308,7 @@
 }
 .pc__cover img {
   object-fit: cover;
-  object-position: top center;
+  object-position: top left;
   opacity: 0.9;
   transition: transform 0.8s var(--ease), opacity 0.3s;
 }
@@ -317,13 +317,8 @@
   opacity: 1;
 }
 .pc__year {
-  position: absolute;
-  right: 10px;
-  top: 10px;
-  padding: 2px 8px;
-  background: var(--glass);
   font-family: var(--mono);
-  font-size: 11px;
+  font-size: 12px;
   color: var(--a-soft);
 }
 .pc__body {
@@ -401,69 +396,56 @@
   display: none;
 }
 
-/* Cover diagrams (src/views/covers.mjs). */
-.cover-art {
-  display: block;
-  width: 100%;
+/* Covers set from a project's real output (src/views/covers.mjs). Sizes are in
+   cqw, so a cover looks the same on a homepage card and on /projects/. */
+.pc__cover,
+.pcard__cover {
+  container-type: size;
+}
+.out {
+  display: flex;
+  flex-direction: column;
   height: 100%;
-  background:
-    radial-gradient(circle, color-mix(in srgb, var(--a) 35%, transparent) 1px, transparent 1.4px) 0 0 / 14px 14px,
-    var(--panel);
-}
-.cv-box {
-  fill: var(--card);
-  stroke: var(--line);
-  stroke-width: 1.2;
-}
-.cv-box--a {
-  stroke: var(--a);
-  fill: color-mix(in srgb, var(--a) 12%, var(--card));
-}
-.cv-text {
-  fill: var(--soft);
+  padding: 5cqw;
+  overflow: hidden;
+  background: var(--panel);
   font-family: var(--mono);
-  font-size: 10px;
+  font-size: max(10.5px, 3cqw);
+  line-height: 1.6;
+  color: var(--soft);
 }
-.cv-text--a {
-  fill: var(--text);
-  font-weight: 700;
+.out__cmd {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--muted);
 }
-.cv-note {
-  fill: var(--muted);
-  font-family: var(--mono);
-  font-size: 9px;
-  letter-spacing: 0.04em;
+.out__lines {
+  flex: 1;
+  min-height: 0;
+  margin-top: 2cqw;
+  overflow: hidden;
 }
-.cv-line {
-  fill: none;
-  stroke: var(--muted);
-  stroke-width: 1.2;
+.out__lines > span {
+  display: block;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
-.cv-line--a {
-  stroke: var(--a);
-  stroke-width: 1.6;
+.out__result {
+  padding-top: 2cqw;
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 10.6cqw;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+  color: var(--a-soft);
 }
-.cv-line--dash {
-  stroke-dasharray: 4 4;
-  animation: dash 1.2s linear infinite;
-}
-.cv-ring {
-  fill: var(--card);
-  stroke: var(--line);
-  stroke-width: 1.2;
-}
-.cv-head {
-  fill: var(--a);
-}
-.cv-spin {
-  transform-origin: 200px 112px;
-  animation: spin 6s linear infinite;
-}
-@keyframes dash {
-  to { stroke-dashoffset: -16; }
-}
-@keyframes spin {
-  to { transform: rotate(360deg); }
+/* Short window: the homepage cards get flat, so the last line makes room. */
+@container (min-aspect-ratio: 22 / 10) {
+  .out__lines > span:last-child {
+    display: none;
+  }
 }
 
 /* ------------------------------------------------------------- experience */

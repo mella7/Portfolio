@@ -80,31 +80,47 @@ Pour finir, un regard sur les agents IA qui tournent désormais dans les pipelin
     projectclaim: {
       highlight: "Opérateur écrit de zéro",
       description:
-        "Un opérateur Kubernetes pour des namespaces multi-tenant en libre-service sur OpenShift et Kubernetes. Un ProjectClaim en entrée, un namespace encadré en sortie : chaque équipe reçoit son quota, son RBAC et son isolation réseau. Écrit de zéro avec des CRD, des finalizers et des règles d'immutabilité en CEL.",
-    },
-    "container-networking": {
-      highlight: "14 tests",
-      description:
-        "Ce que docker0 fait automatiquement, refait à la main avec les briques Linux de base : namespaces, paires veth, un bridge et du NAT iptables. Vérifié par une suite pytest de 14 cas et suivi saut par saut avec tcpdump.",
+        "Un opérateur Kubernetes et OpenShift qui donne à chaque équipe ses propres namespaces. Un ProjectClaim en entrée, un namespace encadré en sortie, avec quota, RBAC, Pod Security et isolation réseau. Chaque tenant a un budget : une demande qui dépasse attend qu'il y ait de la place, et les modifications manuelles sont annulées.",
     },
     "cloudstack-dc": {
       highlight: "Cluster de 4 nœuds",
       description:
-        "Concevoir des environnements CloudStack complets sur un canevas : réseaux, machines, pare-feu, load balancers. Le portail génère le Terraform, affiche le plan et l'applique après validation, avec les logs en direct et une console VNC. Testé sur un vrai cluster physique de 4 nœuds.",
+        "Dessiner un environnement CloudStack sur un canevas : réseaux, machines, pare-feu, load balancers. Le portail écrit le Terraform, affiche le plan et applique exactement ce plan une fois validé, avec les logs en direct et une console VNC. Testé sur un vrai cluster physique de 4 nœuds.",
     },
-    kubeaudit: {
+    "k8s-attack-range": {
+      highlight: "Le labo derrière mon talk eBPF",
       description:
-        "Un outil d'audit qui repère les failles de sécurité dans les clusters Kubernetes, applique les bonnes pratiques et vérifie la conformité aux standards de sécurité.",
+        "Lance cinq vraies attaques contre un cluster kind local, du vol de token de service account au crypto-mineur, et vérifie que Falco et Tetragon repèrent chacune d'elles. Si une alerte manque, le test échoue.",
     },
-    "devsecops-suite": {
-      description: "La sécurité sur toute la chaîne de livraison : scans dans le pipeline CI/CD, vérification de l'infrastructure as code et surveillance à l'exécution.",
-    },
-    guardianx: {
-      description: "Détection et réponse aux menaces cloud-native pour AWS, avec une vision sécurité en temps réel et des alertes.",
+    "docker-hardener": {
+      highlight: "23 règles",
+      description:
+        "Un linter de sécurité pour Dockerfile qui corrige aussi ce qu'il trouve. Il vérifie 23 règles, note le fichier sur 100 et réécrit lui-même ce qui peut l'être sans risque. Disponible en binaire unique ou en GitHub Action avec sortie SARIF.",
     },
     securediscord: {
+      highlight: "Refait à partir d'un projet d'école de 2023",
       description:
-        "Un bot Discord orienté sécurité : renseignement sur les menaces, analyse des liens et alertes en temps réel pour protéger les communautés.",
+        "Une messagerie d'équipe chiffrée de bout en bout, où le serveur ne voit jamais un message en clair. La connexion passe par LDAP, une CA interne délivre un certificat à chaque appareil et RabbitMQ ne transporte que du chiffré.",
+    },
+    kubeaudit: {
+      highlight: "Refait à partir d'un projet universitaire de 2024",
+      description:
+        "Des logs d'audit qu'on ne peut pas modifier en douce. Chaque événement est chaîné au précédent par un HMAC et envoyé dans Elasticsearch : le vérificateur peut donc nommer l'événement exact qui a été modifié ou supprimé. Relié aux contrôles ISO/IEC 27001.",
+    },
+    "container-networking": {
+      highlight: "14 tests",
+      description:
+        "Ce que docker0 fait pour vous, refait à la main avec les briques Linux de base : namespaces, paires veth, un bridge et du NAT iptables. Vérifié par 14 tests pytest, avec un ping suivi sur ses quatre sauts avec tcpdump.",
+    },
+    "runtimeclass-lab": {
+      highlight: "Accompagne mon article",
+      description:
+        "Ce que devient runtimeClassName entre kubectl apply et un conteneur qui tourne. Un petit labo kind avec runc, gVisor et urunc côte à côte, et six scripts qui confirment ou cassent chacun une affirmation de l'article.",
+    },
+    guardianx: {
+      highlight: "Équipe de quatre, projet universitaire",
+      description:
+        "Une application web Flask qui vérifie les URL suspectes. On se connecte, on colle un lien et le verdict de VirusTotal revient.",
     },
   },
 

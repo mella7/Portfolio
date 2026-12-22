@@ -234,6 +234,15 @@
   ],
   "lqip": "data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAAAQBACdASoUAA8APu1iqU2ppaOiMAgBMB2JZACdAB8xPLrEE5LhWiKU4AD+BPAaVi5DGYf2wgfac6X+ond9LH1sJS/LDQ0KsAMr8/QvFG3usSVfGVCs9Yy0HgpC/uMoYdcLMBzMOnrdKsXB5FvfHeSjy7e9KcKmG+RiTJSSQAA="
  },
+ "projects/cloudstack-dc": {
+  "w": 960,
+  "h": 540,
+  "widths": [
+   480,
+   960
+  ],
+  "lqip": "data:image/webp;base64,UklGRkQAAABXRUJQVlA4IDgAAAAwAwCdASoUAAsAPu1kq04ppaQiMAgBMB2JaQAAetHf8RQAAP7vgVkkeOTLClDIeL4keGmMPIAAAA=="
+ },
  "projects/guardianx": {
   "w": 960,
   "h": 491,
@@ -242,5 +251,14 @@
    960
   ],
   "lqip": "data:image/webp;base64,UklGRkgAAABXRUJQVlA4IDwAAAAQAwCdASoUAAoAPu1iqU2ppaOiMAgBMB2JZwAAW4WnK6AA/vQm9jwhP6TMXsbb5+mAzF7gJTvf+7raAAA="
+ },
+ "projects/securediscord": {
+  "w": 836,
+  "h": 470,
+  "widths": [
+   480,
+   836
+  ],
+  "lqip": "data:image/webp;base64,UklGRkQAAABXRUJQVlA4IDgAAAAQAwCdASoUAAsAPu1kqU2ppaOiMAgBMB2JZwAAg++BCAAA/vBBU1l9MeLWOPIDyr0XXFwaHwAAAA=="
  }
 }

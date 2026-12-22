@@ -7,7 +7,9 @@ and the border-image / mask technique in `src/styles/cards.css`) and the
 bento layout of the homepage are adapted from the astro-bento-portfolio
 template. The 3D avatar is based on that template's lotus model, customised
 and re-rendered. `media/avatar/walk-atlas.webp`, which the walking-avatar
-sprite sheets are drawn from, is the template's own render.
+sprite sheets are drawn from, is the template's own render. The globe on the
+travel page (`src/client/globe.js`) is a rewrite of the template's globe and
+keeps its look: the colours, compass, waves and pixel font.
 
     Copyright (c) 2024 Gianmarco Cavallo and others
     

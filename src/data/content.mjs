@@ -137,6 +137,7 @@ export const highlights = [
 // cover: { art: "<name>" } draws one of the diagrams in src/views/covers.mjs,
 //        { image: "projects/<name>" } uses a screenshot built by scripts/images.py.
 
+// The homepage shows the first HOME_PROJECTS, /projects/ shows them all.
 export const projects = [
   {
     slug: "projectclaim",
@@ -144,21 +145,16 @@ export const projects = [
     year: "2026",
     highlight: "Operator from scratch",
     description:
-      "A Kubernetes operator for self-service, multi-tenant namespaces on OpenShift and Kubernetes. One ProjectClaim in, one governed namespace out: each team gets quota, RBAC and network isolation. Built from scratch with custom CRDs, finalizers and CEL immutability rules.",
+      "A Kubernetes and OpenShift operator that hands teams their own namespaces. One ProjectClaim in, one governed namespace out, with quota, RBAC, Pod Security and network isolation. Each tenant has a budget: a claim that doesn't fit waits until there's room, and manual edits are put back.",
     stack: ["Go", "controller-runtime", "CRDs", "OpenShift/OKD"],
     repo: "https://github.com/mella7/project-claim",
-    cover: { art: "operator" },
-  },
-  {
-    slug: "container-networking",
-    name: "container-networking-from-scratch",
-    year: "2026",
-    highlight: "14 tests",
-    description:
-      "What docker0 does automatically, built by hand with raw Linux primitives: namespaces, veth pairs, a bridge and iptables NAT. Verified with a 14-case pytest suite and traced hop by hop with tcpdump.",
-    stack: ["Shell", "Linux namespaces", "iptables", "pytest"],
-    repo: "https://github.com/mella7/container-networking-from-scratch",
-    cover: { art: "networking" },
+    cover: {
+      output: {
+        cmd: "kubectl get projectclaims",
+        lines: ["payments-prod     payments  Pending  False", "payments-staging  payments  Ready    True", "requests.cpu: wants 4, 2 free of 6"],
+        result: "out of budget",
+      },
+    },
   },
   {
     slug: "cloudstack-dc",
@@ -166,52 +162,122 @@ export const projects = [
     year: "2026",
     highlight: "4-node cluster",
     description:
-      "Design whole CloudStack environments on a canvas: networks, machines, firewalls, load balancers. The portal generates the Terraform, shows the plan and applies it after approval, with live log streaming and a VNC console. Tested on a real 4-node physical cluster.",
+      "Draw a CloudStack environment on a canvas: networks, machines, firewalls, load balancers. The portal writes the Terraform, shows the plan and applies exactly that plan once it's approved, with live logs and a VNC console. Tested on a real 4-node physical cluster.",
     stack: ["FastAPI", "React", "Terraform", "CloudStack"],
     repo: "https://github.com/mella7/cloudstack-dc",
-    cover: { art: "datacenter" },
+    live: "https://cloudstack-dc.mella7.me/",
+    cover: { image: "projects/cloudstack-dc" },
   },
   {
-    slug: "kubeaudit",
-    name: "KubeAudit",
-    year: "2024",
+    slug: "k8s-attack-range",
+    name: "k8s-attack-range",
+    year: "2026",
+    highlight: "The lab behind my eBPF talk",
     description:
-      "An auditing tool that finds security gaps in Kubernetes clusters, enforces best practices and checks compliance with security standards.",
-    stack: ["Kubernetes", "Go", "Ansible", "ELK"],
-    repo: "https://github.com/mella7/KubeAudit",
-    cover: { art: "audit" },
+      "Runs five real attacks against a local kind cluster, from a stolen service account token to a crypto miner, and checks that Falco and Tetragon both catch each one. If an alert doesn't fire, the run fails.",
+    stack: ["Go", "Falco", "Tetragon", "kind"],
+    repo: "https://github.com/mella7/k8s-attack-range",
+    cover: {
+      output: {
+        cmd: "make verify-reverse-shell",
+        lines: ["--- running attack: attack.sh", '[+] falco rule "Attack Range Reverse Shell"', '[+] tetragon policy "reverse-shell-connect"'],
+        result: "PASS: reverse-shell",
+      },
+    },
   },
   {
-    slug: "devsecops-suite",
-    name: "DevSecOps Security Suite",
-    year: "2024",
+    slug: "docker-hardener",
+    name: "docker-hardener",
+    year: "2026",
+    highlight: "23 rules",
     description:
-      "Security across the whole delivery chain: CI/CD pipeline scanning, infrastructure-as-code checks and runtime monitoring.",
-    stack: ["Kubernetes", "OWASP ZAP", "Prometheus", "Grafana"],
-    repo: "https://github.com/mella7/DevSecOps-Security-Suite",
-    cover: { art: "pipeline" },
-  },
-  {
-    slug: "guardianx",
-    name: "GuardianX",
-    year: "2023",
-    description: "Cloud-native threat detection and response for AWS, with real-time security insights and alerting.",
-    stack: ["Python", "AWS Lambda", "CloudFormation", "Elasticsearch"],
-    repo: "https://github.com/mella7/GuardianX",
-    cover: { image: "projects/guardianx" },
+      "A Dockerfile security linter that also fixes what it finds. It checks 23 rules, scores the file out of 100 and fixes the safe ones for you. Runs as a single binary or as a GitHub Action with SARIF output.",
+    stack: ["Go", "Docker", "GitHub Actions", "SARIF"],
+    repo: "https://github.com/mella7/docker_hardener",
+    cover: {
+      output: {
+        cmd: "docker-hardener lint examples/insecure/Dockerfile",
+        lines: ["CRITICAL  DH303  hard-coded password in URL", "HIGH      DH101  final stage runs as root", "7 findings: 2 critical, 5 high"],
+        result: "5/100 (F)",
+      },
+    },
   },
   {
     slug: "securediscord",
     name: "SecureDiscord",
-    year: "2023",
+    year: "2026",
+    highlight: "Rebuilt from a 2023 school project",
     description:
-      "A Discord bot with security features: threat intelligence, link scanning and real-time alerting to keep communities safe.",
-    stack: ["Flask", "RabbitMQ", "Kubernetes", "Docker"],
+      "An end-to-end encrypted team chat where the server never sees a message in clear text. Login goes through LDAP, an internal CA issues each device its certificate, and RabbitMQ only ever relays ciphertext.",
+    stack: ["Python", "Flask", "RabbitMQ", "LDAP"],
     repo: "https://github.com/mella7/SecureDiscord",
-    demo: "https://drive.google.com/file/d/14F_p5ilFHMwQH_J1iZx6fMqxDoPqW62D/view?usp=sharing",
-    cover: { art: "bot" },
+    cover: { image: "projects/securediscord" },
+  },
+  {
+    slug: "kubeaudit",
+    name: "KubeAudit",
+    year: "2026",
+    highlight: "Rebuilt from a 2024 university project",
+    description:
+      "Audit logging you can't quietly edit. Every event is chained to the one before it with an HMAC and shipped to Elasticsearch, so the verifier can name the exact event someone changed or deleted. Mapped to ISO/IEC 27001 controls.",
+    stack: ["Python", "Kubernetes", "ELK", "Ansible"],
+    repo: "https://github.com/mella7/KubeAudit",
+    cover: {
+      output: {
+        cmd: "make tamper",
+        lines: ["[FAIL] 3c9e1f0a7b2d/8/4ea62c76  events=38", "! seq 12: 1 event(s) missing", "! seq 19: content was modified"],
+        result: "HMAC mismatch",
+      },
+    },
+  },
+  {
+    slug: "container-networking",
+    name: "container-networking-from-scratch",
+    year: "2026",
+    highlight: "14 tests",
+    description:
+      "What docker0 does for you, built by hand from plain Linux parts: namespaces, veth pairs, a bridge and iptables NAT. Checked by 14 pytest cases, with one ping traced through all four hops using tcpdump.",
+    stack: ["Shell", "Linux namespaces", "iptables", "pytest"],
+    repo: "https://github.com/mella7/container-networking-from-scratch",
+    cover: {
+      output: {
+        cmd: "python3 -m pytest tests/ -v",
+        lines: ["test_veth_pairs_on_bridge PASSED", "test_red_can_ping_blue PASSED", "test_masquerade_rule_exists PASSED"],
+        result: "14 passed in 0.10s",
+      },
+    },
+  },
+  {
+    slug: "runtimeclass-lab",
+    name: "runtimeclass-lab",
+    year: "2026",
+    highlight: "Goes with my article",
+    description:
+      "What happens to runtimeClassName between kubectl apply and a running container. A small kind lab with runc, gVisor and urunc side by side, and six scripts that each prove or break one claim from the article.",
+    stack: ["Shell", "containerd", "gVisor", "urunc"],
+    repo: "https://github.com/mella7/runtimeclass-lab",
+    cover: {
+      output: {
+        cmd: "make inspect",
+        lines: ["containerd-shim-runc-v2   demo-runc", "containerd-shim-runsc-v1  demo-gvisor", "containerd-shim-urunc-v2  demo-urunc"],
+        result: "13 Pods, 13 shims",
+      },
+    },
+  },
+  {
+    slug: "guardianx",
+    name: "GuardianX",
+    year: "2024",
+    highlight: "Team of four, university project",
+    description:
+      "A Flask web app that checks suspicious URLs. You sign in, paste a link, and it comes back with a verdict from VirusTotal.",
+    stack: ["Python", "Flask", "VirusTotal API"],
+    repo: "https://github.com/mella7/GuardianX",
+    cover: { image: "projects/guardianx" },
   },
 ];
+
+export const HOME_PROJECTS = 6;
 
 // ------------------------------------------------------------- experience
 

@@ -709,37 +709,45 @@
 }
 
 /* travel: the globe and the country buttons */
+.travel {
+  display: grid;
+  gap: 32px;
+}
+.travel__side,
+.globe {
+  min-width: 0;
+}
+.travel .phead {
+  margin-bottom: 24px;
+}
 .globe {
   position: relative;
   display: grid;
-  place-items: center;
+  justify-items: center;
+  align-content: start;
+  gap: 12px;
   min-height: 240px;
-  margin-bottom: 28px;
 }
 .globe__canvas {
   display: block;
-  border-radius: 50%;
   image-rendering: pixelated;
   cursor: grab;
   touch-action: pan-y;
-  opacity: 0;
-  transform: scale(0.9);
-  transition: opacity 0.6s, transform 0.9s var(--ease), box-shadow 0.3s;
-  box-shadow: 0 0 0 1px var(--line), 0 0 80px color-mix(in srgb, var(--a) 22%, transparent);
-}
-.globe.is-ready .globe__canvas {
-  opacity: 1;
-  transform: none;
 }
 .globe__canvas.is-dragging {
   cursor: grabbing;
+}
+.globe__hint {
+  font-size: 14px;
+  text-align: center;
+  color: var(--muted);
 }
 .globe__tip {
   position: absolute;
   z-index: 2;
   padding: 3px 9px;
-  font-family: var(--mono);
-  font-size: 12px;
+  font-size: 13px;
+  font-weight: 500;
   white-space: nowrap;
   pointer-events: none;
   background: var(--glass);
@@ -755,35 +763,56 @@
 .globe.is-failed .globe__failed {
   display: block;
 }
-.globe.is-failed .globe__canvas {
+.globe.is-failed :is(.globe__canvas, .globe__hint) {
   display: none;
 }
 .countries {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
   gap: 8px;
 }
 .country {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 13px;
+  padding: 6px 12px;
   font-size: 14px;
-  font-weight: 700;
   background: var(--card);
   border: 1px solid var(--line);
-  transition: border-color 0.2s, color 0.2s, transform 0.3s var(--ease);
-}
-.country .mono {
-  font-size: 11px;
-  font-weight: 400;
+  transition: border-color 0.2s, color 0.2s;
 }
 .country:hover,
 .country.is-active {
   border-color: var(--a);
   color: var(--a-soft);
-  transform: translateY(-2px);
+}
+.for-touch {
+  display: none;
+}
+@media (pointer: coarse) {
+  .for-mouse {
+    display: none;
+  }
+  .for-touch {
+    display: inline;
+  }
+}
+/* One column: title, globe, then the country buttons. */
+@media (max-width: 999px) {
+  .travel__side {
+    display: contents;
+  }
+  .travel .phead {
+    margin-bottom: 0;
+  }
+  .countries {
+    order: 1;
+    justify-content: center;
+  }
+}
+@media (min-width: 1000px) {
+  .travel {
+    grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
+    gap: 40px;
+    align-items: center;
+  }
 }
 
 /* 404 */
