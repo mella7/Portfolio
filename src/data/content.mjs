@@ -11,7 +11,7 @@ const abstractFor = (slug) => abstracts.find((a) => a.slug === slug) ?? { descri
 export const intro = {
   headline: ["I build Kubernetes platforms, then try to ", "break", " them."],
   paragraphs: [
-    "I'm a cloud-native and Kubernetes engineer and open source contributor, working across platforms, cloud identity and runtime security: operators in Go, GitOps delivery, and eBPF detection with Tetragon. CKA, CKAD and RHCSA certified, CKS in progress.",
+    "I'm a cloud-native and Kubernetes engineer and open source contributor, working across platforms, cloud identity and runtime security: operators in Go, GitOps delivery, and eBPF detection with Tetragon.",
     "In 2026 I spoke at ContainerDays Hamburg and Cloud Identity Summit, and won the Global 1st Prize at the Huawei ICT Competition in Shenzhen, out of 220,000+ participants from 2,000+ universities in 100+ countries.",
   ],
   // These words in the text above link to the open source section.

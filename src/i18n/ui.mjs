@@ -500,9 +500,9 @@ const de = {
   home: {
     goToForm: "Zum Formular ↓",
     available: "Verfügbar für Stellen in DevOps, DevSecOps und Platform Engineering",
-    hireMe: "Kontakt aufnehmen",
+    hireMe: "Kontakt",
     hi: "Hallo, ich bin",
-    downloadResume: "Lebenslauf herunterladen",
+    downloadResume: "Lebenslauf (PDF)",
     avatar: (name) => `3D-Avatar von ${name}, im Schneidersitz schwebend. Er folgt dem Mauszeiger mit dem Blick.`,
     stack: "Stack & Tools",
     hiring: "Sie suchen jemanden für Plattform oder Security?",
