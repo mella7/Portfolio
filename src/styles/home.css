@@ -133,18 +133,21 @@
   color: var(--a);
 }
 .card--intro .intro__open {
-  margin: 8px 0 12px;
-  font-size: 17px;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 4px 0 12px;
+  font-size: 16px;
   font-weight: 700;
+  color: var(--text);
 }
-.intro__open a {
-  display: inline-block;
-  padding: 4px 12px;
-  background: var(--a);
-  color: var(--on-a);
-}
-.intro__open a:hover {
-  text-decoration: underline;
+.intro__open::before {
+  content: "";
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--ok);
 }
 .card--intro p:not(.card__label, .intro__open) {
   font-size: 14.5px;

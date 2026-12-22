@@ -9,7 +9,7 @@ export default {
       "Mohamed Ali Mellah construit des plateformes Kubernetes et les sécurise : opérateurs en Go, livraison GitOps, identité cloud et détection eBPF à l'exécution. CKA, CKAD, RHCSA.",
     jobTitle: "Ingénieur cloud-native et Kubernetes",
     location: { label: "Munich, Allemagne", country: "Allemagne", note: "Ouvert à la mobilité" },
-    now: { text: "Je cherche un poste en DevSecOps ou en Cloud Engineering." },
+    now: { text: "Je prépare l'examen CKS et je contribue à Kubernetes et Kubermatic." },
   },
 
   intro: {
@@ -18,7 +18,7 @@ export default {
       "ingénieur cloud-native et Kubernetes. Je travaille sur les plateformes, l'identité cloud et la sécurité à l'exécution : opérateurs en Go, livraison GitOps et détection eBPF avec Tetragon. Certifié CKA, CKAD et RHCSA, CKS en cours.",
     paragraphs: [
       "Je suis ingénieur cloud-native et Kubernetes. Je travaille sur les plateformes, l'identité cloud et la sécurité à l'exécution : opérateurs en Go, livraison GitOps et détection eBPF avec Tetragon. Certifié CKA, CKAD et RHCSA, CKS en cours.",
-      "En 2026, j'ai donné des conférences à ContainerDays Hamburg et au Cloud Identity Summit, et j'ai remporté le 1er prix mondial de la Huawei ICT Competition à Shenzhen, face à plus de 220 000 participants de plus de 2 000 universités dans plus de 100 pays. Je cherche un poste en DevOps, DevSecOps ou Platform Engineering.",
+      "En 2026, j'ai donné des conférences à ContainerDays Hamburg et au Cloud Identity Summit, et j'ai remporté le 1er prix mondial de la Huawei ICT Competition à Shenzhen, face à plus de 220 000 participants de plus de 2 000 universités dans plus de 100 pays.",
     ],
     notice: "Envie de me contacter ? Écrivez-moi via le formulaire plus bas.",
   },

@@ -34,7 +34,8 @@ const en = {
 
   home: {
     goToForm: "Go to the form ↓",
-    lookingForJob: "Looking for a job",
+    available: "Available for DevOps, DevSecOps and Platform Engineering roles",
+    hireMe: "Hire me",
     hi: "Hi, I'm",
     downloadResume: "Download resume",
     avatar: (name) => `3D avatar of ${name}, floating cross-legged. It turns to follow the pointer.`,
@@ -260,7 +261,8 @@ const fr = {
 
   home: {
     goToForm: "Aller au formulaire ↓",
-    lookingForJob: "En recherche d'emploi",
+    available: "Disponible pour un poste DevOps, DevSecOps ou plateforme",
+    hireMe: "Me contacter",
     hi: "Bonjour, je suis",
     downloadResume: "Télécharger le CV",
     avatar: (name) => `Avatar 3D de ${name}, assis en tailleur dans les airs. Il suit le pointeur du regard.`,
@@ -485,7 +487,8 @@ const de = {
 
   home: {
     goToForm: "Zum Formular ↓",
-    lookingForJob: "Auf Jobsuche",
+    available: "Verfügbar für Stellen in DevOps, DevSecOps und Platform Engineering",
+    hireMe: "Kontakt aufnehmen",
     hi: "Hallo, ich bin",
     downloadResume: "Lebenslauf herunterladen",
     avatar: (name) => `3D-Avatar von ${name}, im Schneidersitz schwebend. Er folgt dem Mauszeiger mit dem Blick.`,

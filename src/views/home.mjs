@@ -14,15 +14,15 @@ function introCard() {
   return html`<section class="card card--intro">
     <div class="intro__text">
       <p class="card__label mono">whoami</p>
-      <p class="intro__open"><a href="#contact">${t("home.lookingForJob")}</a></p>
+      <p class="intro__open">${t("home.available")}</p>
       <h1 class="intro__title">${before}<em>${accent}</em>${after}</h1>
       <p>${t("home.hi")} <b>${SITE.author.fullName}</b>, ${C.intro.afterName}</p>
       <p>${C.intro.paragraphs[1]}</p>
       <div class="btns">
-        ${button({ label: t("home.downloadResume"), href: resumeFor(lang).file, iconName: "download", variant: "btn--solid", download: true })}
+        ${button({ label: t("home.hireMe"), href: "#contact", iconName: "mail", variant: "btn--solid" })}
+        ${button({ label: t("home.downloadResume"), href: resumeFor(lang).file, iconName: "download", variant: "btn--sm", download: true })}
         ${button({ label: "GitHub", href: SITE.links.github, iconName: "arrow", variant: "btn--sm" })}
         ${button({ label: "LinkedIn", href: SITE.links.linkedin, iconName: "arrow", variant: "btn--sm" })}
-        ${button({ label: "Terminal", iconName: "terminal", variant: "btn--sm", attrs: 'data-term="neofetch"' })}
       </div>
     </div>
     <div class="intro__avatar">

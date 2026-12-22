@@ -35,8 +35,8 @@ export const SITE = {
   ],
   // "Now" card on the homepage. Update the date when you change the text.
   now: {
-    date: "2026-11-16",
-    text: "I'm looking for a DevSecOps / Cloud Engineering position.",
+    date: "2026-12-22",
+    text: "Studying for the CKS and contributing to Kubernetes and Kubermatic.",
   },
   // The contact form posts to this path. On Netlify it is handled by Netlify
   // Forms (see public/__forms.html). For another host, point it at any endpoint
