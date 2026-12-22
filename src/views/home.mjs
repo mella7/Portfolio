@@ -279,32 +279,15 @@ function projectsSection() {
   </section>`;
 }
 
-// What I opened in other people's repositories, on GitHub itself.
-const githubSearch = (type) => `https://github.com/search?q=author%3A${SITE.author.handle}+-user%3A${SITE.author.handle}&type=${type}`;
-
+/** One big line that is one link: everything I opened in other people's repositories. */
 function openSourceSection() {
   return html`<section class="section wrap" id="opensource" data-section="Open source">
-    ${sectionHead({
-      index: "04",
-      label: t("home.openSource.label"),
-      title: t("home.openSource.title"),
-      side: html`<p class="oss__lead">${t("home.openSource.lead")}</p>`,
-    })}
-    <ul class="oss">
-      ${C.contributions.map(
-        (pr) => html`<li class="reveal">
-          <a class="oss__item" ${linkAttrs(pr.url)}>
-            <span class="oss__state${pr.merged ? " is-merged" : ""}">${t(pr.merged ? "home.openSource.merged" : "home.openSource.review")}</span>
-            <span class="oss__text"><b lang="en">${pr.title}</b><span>${pr.repo} #${pr.number}</span></span>
-            ${icon("arrow")}
-          </a>
-        </li>`,
-      )}
-    </ul>
-    <div class="btns">
-      ${button({ label: t("home.openSource.allPrs"), href: githubSearch("pullrequests"), iconName: "arrow", variant: "btn--solid btn--sm" })}
-      ${button({ label: t("home.openSource.allIssues"), href: githubSearch("issues"), iconName: "arrow", variant: "btn--sm" })}
-    </div>
+    <a class="oss reveal" ${linkAttrs(SITE.links.openSource)}>
+      <span class="oss__label"><span>04</span> ${t("home.openSource.label")}</span>
+      <h2 class="oss__title">${t("home.openSource.title")}</h2>
+      <span class="oss__line">${t("home.openSource.line")}</span>
+      <span class="oss__go">${t("home.openSource.link")} ${icon("arrow")}</span>
+    </a>
   </section>`;
 }
 

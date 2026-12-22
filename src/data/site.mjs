@@ -27,6 +27,9 @@ export const SITE = {
     linkedin: "https://www.linkedin.com/in/MellahMedAli/",
     medium: "https://medium.com/@mella7",
     repo: "https://github.com/mella7/Portfolio",
+    // Everything I opened in other people's repositories. GitHub shows pull
+    // requests and issues on two tabs of the same page; this opens the first.
+    openSource: "https://github.com/search?q=author%3Amella7+-user%3Amella7&type=pullrequests",
   },
   resume: [
     { lang: "en", label: "English", file: "/resume/Resume_Mohamed_Ali_Mellah_EN.pdf" },

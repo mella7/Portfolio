@@ -42,7 +42,7 @@ export function initTerminal() {
     "skills.txt": () => D.stack.flatMap(([group, items]) => [`${group}:`, `  ${items}`]),
     "experience.txt": () => D.jobs.map(([when, role, company]) => `  ${pad(when, 22)}${role} @ ${company}`),
     "awards.txt": () => D.awards.map(([when, text]) => `  ${pad(when, 9)}${text}`),
-    "opensource.txt": () => D.contributions.flatMap(([state, where, title]) => [`  ${pad(state, 11)}${where}`, `  ${pad("", 11)}${title}`]),
+    "opensource.txt": () => ["I love contributing to open source. My pull requests and issues:", `  ${D.links.openSource}`],
     "languages.txt": () => D.languages.map(([name, level]) => `  ${pad(name, 10)}${level}`),
     "contact.txt": () => [
       `  email     ${D.email}`,
@@ -248,7 +248,7 @@ export function initTerminal() {
       about: "things I built",
       run: () => D.projects.flatMap((p) => [["hl", `${p.name}  (${p.year})`], `  ${p.text}`, `  ${p.stack}`, `  ${p.repo}`, ""]),
     },
-    opensource: { about: "my pull requests in other projects", run: () => FS["opensource.txt"]() },
+    opensource: { about: "my pull requests and issues", run: () => FS["opensource.txt"]() },
     experience: { about: "where I worked", run: () => FS["experience.txt"]() },
     talks: {
       about: "conference talks",

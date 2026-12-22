@@ -281,10 +281,6 @@ export const projects = [
 
 export const HOME_PROJECTS = 6;
 
-// ------------------------------------------------------------ open source
-// Pull requests in other people's projects. Refresh with `npm run contributions`.
-
-export const contributions = JSON.parse(readFileSync(new URL("./contributions.json", import.meta.url), "utf8"));
 
 // ------------------------------------------------------------- experience
 

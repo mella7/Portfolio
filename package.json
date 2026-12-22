@@ -13,7 +13,6 @@
     "build": "node scripts/build.mjs",
     "check": "node scripts/build.mjs && node scripts/check.mjs",
     "start": "node scripts/build.mjs && node server/server.mjs",
-    "contributions": "node scripts/contributions.mjs",
     "walker": "python3 scripts/walker.py",
     "passkey": "node -e \"console.log(require('node:crypto').randomBytes(18).toString('base64url'))\"",
     "telegram": "node server/telegram-setup.mjs"

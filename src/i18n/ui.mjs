@@ -82,12 +82,9 @@ const en = {
     },
     openSource: {
       label: "Open source",
-      title: "Fixes in other people's projects.",
-      lead: "Bug fixes, docs and bug reports for Kubernetes and Kubermatic projects.",
-      merged: "Merged",
-      review: "In review",
-      allPrs: "All my pull requests on GitHub",
-      allIssues: "All the issues I opened",
+      title: "I love contributing to open source.",
+      line: "Find a bug, fix it, send it upstream.",
+      link: "See my pull requests and issues",
     },
     experience: {
       label: "Experience",
@@ -318,12 +315,9 @@ const fr = {
     },
     openSource: {
       label: "Open source",
-      title: "Des correctifs dans les projets des autres.",
-      lead: "Corrections de bugs, documentation et signalements pour Kubernetes et les projets Kubermatic.",
-      merged: "Mergée",
-      review: "En revue",
-      allPrs: "Toutes mes pull requests sur GitHub",
-      allIssues: "Toutes les issues que j'ai ouvertes",
+      title: "J'adore contribuer à l'open source.",
+      line: "Trouver un bug, le corriger, l'envoyer upstream.",
+      link: "Voir mes pull requests et issues",
     },
     experience: {
       label: "Parcours",
@@ -553,12 +547,9 @@ const de = {
     },
     openSource: {
       label: "Open Source",
-      title: "Fixes in den Projekten anderer.",
-      lead: "Bugfixes, Doku und Bug-Reports für Kubernetes und die Kubermatic-Projekte.",
-      merged: "Gemergt",
-      review: "Im Review",
-      allPrs: "Alle meine Pull Requests auf GitHub",
-      allIssues: "Alle Issues, die ich geöffnet habe",
+      title: "Ich trage gern zu Open Source bei.",
+      line: "Bug finden, beheben, upstream schicken.",
+      link: "Meine PRs und Issues ansehen",
     },
     experience: {
       label: "Erfahrung",
