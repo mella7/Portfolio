@@ -12,6 +12,7 @@ import { initForm } from "./form.js";
 import { initSlideViewers } from "./slides.js";
 import { initLightbox } from "./lightbox.js";
 import { initCompanion } from "./companion.js";
+import { initSnow } from "./snow.js";
 import { initGlobe } from "./globe.js";
 import { initMaps } from "./map.js";
 import { initAnalytics } from "./analytics.js";
@@ -28,6 +29,7 @@ const steps = [
   initSlideViewers,
   initLightbox,
   initCompanion,
+  initSnow,
   initGlobe,
   initMaps,
   initAnalytics,

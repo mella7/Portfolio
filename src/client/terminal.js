@@ -6,7 +6,7 @@
 // visitor types is ever parsed as HTML, and links are only created for
 // http(s) URLs and e-mail addresses found in the site's own data.
 
-import { $, $$, reduceMotion } from "./util.js";
+import { $, $$, reduceMotion, root } from "./util.js";
 import { currentMode, setMode, setTheme, themeNames } from "./theme.js";
 import { trickNames } from "./companion.js";
 
@@ -298,6 +298,14 @@ export function initTerminal() {
         return [["ok", `${wanted} mode on.`]];
       },
     },
+    snow: {
+      about: "let it snow, or stop it: snow off",
+      run(args) {
+        const wanted = { on: true, off: false }[args.trim().toLowerCase()];
+        document.dispatchEvent(new CustomEvent("snow:set", { detail: wanted }));
+        return [["ok", root.classList.contains("is-snowing") ? "Let it snow." : "Clear skies."]];
+      },
+    },
     avatar: {
       about: `make the avatar do a trick: avatar ${trickNames()[2]}`,
       run(args) {
@@ -546,6 +554,7 @@ export function initTerminal() {
   const SUB = {
     theme: [...themeNames(), "auto"],
     mode: ["light", "dark"],
+    snow: ["on", "off"],
     avatar: trickNames(),
     open: Object.keys(D.pages),
     resume: ["en", "de", "fr"],

@@ -127,3 +127,56 @@
     navigation: none;
   }
 }
+
+/* ------------------------------------------------------------------- snow */
+/* Drawn by src/client/snow.js, in winter or on request. */
+:root {
+  --snow: #f1f0ec;
+  --snow-flake: #ffffff;
+  --snow-edge: transparent;
+}
+[data-mode="light"] {
+  --snow: #dce7f1;
+  --snow-flake: #7f9bb6;
+  --snow-edge: #a9bccd;
+}
+.snow,
+.snowcap {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.6s;
+}
+.snow.is-in,
+.snowcap.is-in {
+  opacity: 1;
+}
+.snow {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+}
+.snow--front {
+  z-index: 94;
+}
+.has-snow {
+  position: relative;
+}
+.snowcap {
+  position: absolute;
+  z-index: 4;
+  max-width: none;
+  height: 26px;
+  overflow: visible;
+}
+.snowcap path {
+  fill: var(--snow);
+  stroke: var(--snow-edge);
+}
+@media print {
+  .snow,
+  .snowcap {
+    display: none;
+  }
+}

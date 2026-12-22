@@ -150,6 +150,7 @@ ${body}
 <div class="companion" id="companion" title="${t("dock.companion")}"${companionSprite()}></div>
 <div class="dock" role="group" aria-label="${t("dock.label")}">
   <button class="dock__btn" id="mode-toggle" type="button" title="${t("dock.mode")}">${icon("sun", "icon--sun")}${icon("moon", "icon--moon")}<span class="sr">${t("dock.mode")}</span></button>
+  <button class="dock__btn" id="snow-toggle" type="button" aria-pressed="false" title="${t("dock.snow")}" hidden>${icon("snow")}<span class="sr">${t("dock.snow")}</span></button>
   <button class="dock__btn" id="companion-toggle" type="button" aria-pressed="true" title="${t("dock.avatar")}">${icon("walk")}<span class="sr">${t("dock.avatar")}</span></button>
   <button class="dock__btn dock__btn--wide" id="term-fab" type="button" title="${t("dock.terminal")}">${icon("terminal")}<kbd>Ctrl+K</kbd><span class="sr">${t("dock.terminalShort")}</span></button>
 </div>
