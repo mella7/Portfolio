@@ -155,6 +155,17 @@
   color: var(--soft);
   max-width: 64ch;
 }
+.card--intro p a {
+  color: var(--text);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: var(--a);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+.card--intro p a:hover {
+  color: var(--a-soft);
+}
 .card--intro p b {
   color: var(--text);
 }

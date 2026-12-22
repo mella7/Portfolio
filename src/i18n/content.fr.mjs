@@ -15,11 +15,12 @@ export default {
   intro: {
     headline: ["Je construis des plateformes Kubernetes, puis j'essaie de les ", "casser", "."],
     afterName:
-      "ingénieur cloud-native et Kubernetes. Je travaille sur les plateformes, l'identité cloud et la sécurité à l'exécution : opérateurs en Go, livraison GitOps et détection eBPF avec Tetragon. Certifié CKA, CKAD et RHCSA, CKS en cours.",
+      "ingénieur cloud-native et Kubernetes et contributeur open source. Je travaille sur les plateformes, l'identité cloud et la sécurité à l'exécution : opérateurs en Go, livraison GitOps et détection eBPF avec Tetragon. Certifié CKA, CKAD et RHCSA, CKS en cours.",
     paragraphs: [
-      "Je suis ingénieur cloud-native et Kubernetes. Je travaille sur les plateformes, l'identité cloud et la sécurité à l'exécution : opérateurs en Go, livraison GitOps et détection eBPF avec Tetragon. Certifié CKA, CKAD et RHCSA, CKS en cours.",
+      "Je suis ingénieur cloud-native et Kubernetes et contributeur open source. Je travaille sur les plateformes, l'identité cloud et la sécurité à l'exécution : opérateurs en Go, livraison GitOps et détection eBPF avec Tetragon. Certifié CKA, CKAD et RHCSA, CKS en cours.",
       "En 2026, j'ai donné des conférences à ContainerDays Hamburg et au Cloud Identity Summit, et j'ai remporté le 1er prix mondial de la Huawei ICT Competition à Shenzhen, face à plus de 220 000 participants de plus de 2 000 universités dans plus de 100 pays.",
     ],
+    openSource: "contributeur open source",
     notice: "Envie de me contacter ? Écrivez-moi via le formulaire plus bas.",
   },
 

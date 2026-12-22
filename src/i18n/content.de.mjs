@@ -15,11 +15,12 @@ export default {
   intro: {
     headline: ["Ich baue Kubernetes-Plattformen und versuche dann, sie zu ", "knacken", "."],
     afterName:
-      "Cloud-Native- und Kubernetes-Engineer. Ich arbeite an Plattformen, Cloud-Identitäten und Laufzeit-Security: Operatoren in Go, GitOps-Delivery und eBPF-Erkennung mit Tetragon. Zertifiziert als CKA, CKAD und RHCSA, das CKS ist in Arbeit.",
+      "Cloud-Native- und Kubernetes-Engineer und Open-Source-Contributor. Ich arbeite an Plattformen, Cloud-Identitäten und Laufzeit-Security: Operatoren in Go, GitOps-Delivery und eBPF-Erkennung mit Tetragon. Zertifiziert als CKA, CKAD und RHCSA, das CKS ist in Arbeit.",
     paragraphs: [
-      "Ich bin Cloud-Native- und Kubernetes-Engineer und arbeite an Plattformen, Cloud-Identitäten und Laufzeit-Security: Operatoren in Go, GitOps-Delivery und eBPF-Erkennung mit Tetragon. Zertifiziert als CKA, CKAD und RHCSA, das CKS ist in Arbeit.",
+      "Ich bin Cloud-Native- und Kubernetes-Engineer und Open-Source-Contributor. Ich arbeite an Plattformen, Cloud-Identitäten und Laufzeit-Security: Operatoren in Go, GitOps-Delivery und eBPF-Erkennung mit Tetragon. Zertifiziert als CKA, CKAD und RHCSA, das CKS ist in Arbeit.",
       "2026 habe ich auf den ContainerDays Hamburg und dem Cloud Identity Summit gesprochen und in Shenzhen den globalen 1. Platz beim Huawei ICT Competition gewonnen, unter mehr als 220.000 Teilnehmenden von über 2.000 Hochschulen aus über 100 Ländern.",
     ],
+    openSource: "Open-Source-Contributor",
     notice: "Sie möchten mich erreichen? Schreiben Sie mir einfach über das Formular unten.",
   },
 

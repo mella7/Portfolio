@@ -202,6 +202,7 @@ const termDataFor = () => ({
   talks: C.talks.map((t) => ({ slug: t.slug, event: t.event, city: t.location, date: t.date, title: t.title, slides: t.slideCount })),
   certs: C.certifications.map((c) => ({ short: c.short, name: c.name, issuer: c.issuer, status: c.status })),
   awards: C.awards.map((a) => [a.period, a.title]),
+  contributions: C.contributions.map((pr) => [pr.merged ? "merged" : "in review", `${pr.repo} #${pr.number}`, pr.title]),
   jobs: C.experience.map((j) => [`${j.start} - ${j.end}`, j.title, j.company]),
   languages: C.languages.map((l) => [l.name, l.level]),
   countries: SITE.visitedCountries,

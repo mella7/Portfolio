@@ -9,6 +9,12 @@ import { resumeFor } from "./layout.mjs";
 
 // ------------------------------------------------------------------ bento
 
+/** The intro sentence, with "open source contributor" linking to the section. */
+function introText() {
+  const [before, ...after] = C.intro.afterName.split(C.intro.openSource);
+  return after.length ? html`${before}<a href="#opensource">${C.intro.openSource}</a>${after.join(C.intro.openSource)}` : before;
+}
+
 function introCard() {
   const [before, accent, after] = C.intro.headline;
   return html`<section class="card card--intro">
@@ -16,7 +22,7 @@ function introCard() {
       <p class="card__label mono">whoami</p>
       <p class="intro__open">${t("home.available")}</p>
       <h1 class="intro__title">${before}<em>${accent}</em>${after}</h1>
-      <p>${t("home.hi")} <b>${SITE.author.fullName}</b>, ${C.intro.afterName}</p>
+      <p>${t("home.hi")} <b>${SITE.author.fullName}</b>, ${introText()}</p>
       <p>${C.intro.paragraphs[1]}</p>
       <div class="btns">
         ${button({ label: t("home.hireMe"), href: "#contact", iconName: "mail", variant: "btn--solid" })}
@@ -273,10 +279,39 @@ function projectsSection() {
   </section>`;
 }
 
+// What I opened in other people's repositories, on GitHub itself.
+const githubSearch = (type) => `https://github.com/search?q=author%3A${SITE.author.handle}+-user%3A${SITE.author.handle}&type=${type}`;
+
+function openSourceSection() {
+  return html`<section class="section wrap" id="opensource" data-section="Open source">
+    ${sectionHead({
+      index: "04",
+      label: t("home.openSource.label"),
+      title: t("home.openSource.title"),
+      side: html`<p class="oss__lead">${t("home.openSource.lead")}</p>`,
+    })}
+    <ul class="oss">
+      ${C.contributions.map(
+        (pr) => html`<li class="reveal">
+          <a class="oss__item" ${linkAttrs(pr.url)}>
+            <span class="oss__state${pr.merged ? " is-merged" : ""}">${t(pr.merged ? "home.openSource.merged" : "home.openSource.review")}</span>
+            <span class="oss__text"><b lang="en">${pr.title}</b><span>${pr.repo} #${pr.number}</span></span>
+            ${icon("arrow")}
+          </a>
+        </li>`,
+      )}
+    </ul>
+    <div class="btns">
+      ${button({ label: t("home.openSource.allPrs"), href: githubSearch("pullrequests"), iconName: "arrow", variant: "btn--solid btn--sm" })}
+      ${button({ label: t("home.openSource.allIssues"), href: githubSearch("issues"), iconName: "arrow", variant: "btn--sm" })}
+    </div>
+  </section>`;
+}
+
 function experienceSection() {
   return html`<section class="section wrap" id="experience" data-section="Experience">
     ${sectionHead({
-      index: "04",
+      index: "05",
       label: t("home.experience.label"),
       title: t("home.experience.title"),
       side: html`<div class="shead__actions">${SITE.resume.map((r) =>
@@ -314,7 +349,7 @@ function experienceSection() {
 
 function skillsSection() {
   return html`<section class="section wrap" id="skills" data-section="Skills">
-    ${sectionHead({ index: "05", label: t("home.skills.label"), title: t("home.skills.title"), side: moreLink(t("home.skills.allCerts"), "/certifications/") })}
+    ${sectionHead({ index: "06", label: t("home.skills.label"), title: t("home.skills.title"), side: moreLink(t("home.skills.allCerts"), "/certifications/") })}
     <div class="pillars">
       ${C.pillars.map(
         (p) => html`<article class="card pillar reveal" data-tilt>
@@ -353,7 +388,7 @@ function wordsSection() {
     <figcaption>${t.name}</figcaption>
   </figure>`;
   return html`<section class="section" id="words" data-section="Kind words">
-    <div class="wrap">${sectionHead({ index: "06", label: t("home.words.label"), title: t("home.words.title") })}</div>
+    <div class="wrap">${sectionHead({ index: "07", label: t("home.words.label"), title: t("home.words.title") })}</div>
     <div class="slideshow slideshow--quotes">
       <div class="slideshow__track slideshow__track--${C.testimonials.length}">
         ${C.testimonials.map((t) => card(t, false))}${C.testimonials.map((t) => card(t, true))}
@@ -365,7 +400,7 @@ function wordsSection() {
 function contactSection() {
   return html`<section class="section contact" id="contact" data-section="Contact">
     <div class="wrap">
-      <p class="eyebrow reveal"><span class="eyebrow__n">07</span> ${t("home.contactSection.eyebrow")}</p>
+      <p class="eyebrow reveal"><span class="eyebrow__n">08</span> ${t("home.contactSection.eyebrow")}</p>
       <h2 class="contact__big reveal"><span>${t("home.contactSection.big")}</span></h2>
       <div class="contact__grid">
         <div class="card contact__form reveal">
@@ -407,7 +442,7 @@ function contactSection() {
   </section>`;
 }
 
-const SECTION_IDS = ["main", "terminal", "highlights", "projects", "experience", "skills", "words", "contact"];
+const SECTION_IDS = ["main", "terminal", "highlights", "projects", "opensource", "experience", "skills", "words", "contact"];
 const sectionNav = () => html`<nav class="snav" id="snav" aria-label="${t("home.sections")}">
   ${SECTION_IDS.map((id, i) => html`<a href="#${id}"><span>0${i}</span>${t("home.snav")[i]}</a>`)}
 </nav>`;
@@ -422,6 +457,7 @@ export function homePage() {
   ${terminalSection()}
   ${highlightsSection()}
   ${projectsSection()}
+  ${openSourceSection()}
   ${experienceSection()}
   ${skillsSection()}
   ${wordsSection()}

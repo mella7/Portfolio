@@ -61,7 +61,7 @@ const en = {
     themeName: (id) => `${id} theme`,
     slideshow: "Photo slideshow",
     sections: "Sections",
-    snav: ["Home", "Terminal", "Highlights", "Projects", "Experience", "Skills", "Words", "Contact"],
+    snav: ["Home", "Terminal", "Highlights", "Projects", "Open source", "Experience", "Skills", "Words", "Contact"],
     terminal: {
       label: "Terminal",
       title: "Explore the CV like a cluster.",
@@ -79,6 +79,15 @@ const en = {
       allProjects: "All projects",
       full: "With full descriptions and stacks.",
       screenshot: (name) => `${name} screenshot`,
+    },
+    openSource: {
+      label: "Open source",
+      title: "Fixes in other people's projects.",
+      lead: "Bug fixes, docs and bug reports for Kubernetes and Kubermatic projects.",
+      merged: "Merged",
+      review: "In review",
+      allPrs: "All my pull requests on GitHub",
+      allIssues: "All the issues I opened",
     },
     experience: {
       label: "Experience",
@@ -288,7 +297,7 @@ const fr = {
     themeName: (id) => `thème ${id}`,
     slideshow: "Diaporama photo",
     sections: "Sections",
-    snav: ["Accueil", "Terminal", "Temps forts", "Projets", "Parcours", "Compétences", "Témoignages", "Contact"],
+    snav: ["Accueil", "Terminal", "Temps forts", "Projets", "Open source", "Parcours", "Compétences", "Témoignages", "Contact"],
     terminal: {
       label: "Terminal",
       title: "Parcourez le CV comme un cluster.",
@@ -306,6 +315,15 @@ const fr = {
       allProjects: "Tous les projets",
       full: "Avec les descriptions complètes et les stacks.",
       screenshot: (name) => `Capture d'écran de ${name}`,
+    },
+    openSource: {
+      label: "Open source",
+      title: "Des correctifs dans les projets des autres.",
+      lead: "Corrections de bugs, documentation et signalements pour Kubernetes et les projets Kubermatic.",
+      merged: "Mergée",
+      review: "En revue",
+      allPrs: "Toutes mes pull requests sur GitHub",
+      allIssues: "Toutes les issues que j'ai ouvertes",
     },
     experience: {
       label: "Parcours",
@@ -514,7 +532,7 @@ const de = {
     themeName: (id) => `Farbe ${id}`,
     slideshow: "Fotostreifen",
     sections: "Abschnitte",
-    snav: ["Start", "Terminal", "Highlights", "Projekte", "Erfahrung", "Skills", "Stimmen", "Kontakt"],
+    snav: ["Start", "Terminal", "Highlights", "Projekte", "Open Source", "Erfahrung", "Skills", "Stimmen", "Kontakt"],
     terminal: {
       label: "Terminal",
       title: "Den Lebenslauf wie einen Cluster erkunden.",
@@ -532,6 +550,15 @@ const de = {
       allProjects: "Alle Projekte",
       full: "Mit ausführlicher Beschreibung und Stack.",
       screenshot: (name) => `Screenshot von ${name}`,
+    },
+    openSource: {
+      label: "Open Source",
+      title: "Fixes in den Projekten anderer.",
+      lead: "Bugfixes, Doku und Bug-Reports für Kubernetes und die Kubermatic-Projekte.",
+      merged: "Gemergt",
+      review: "Im Review",
+      allPrs: "Alle meine Pull Requests auf GitHub",
+      allIssues: "Alle Issues, die ich geöffnet habe",
     },
     experience: {
       label: "Erfahrung",

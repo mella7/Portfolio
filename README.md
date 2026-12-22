@@ -27,7 +27,7 @@ below.
 
 | Page | Path | Notes |
 | --- | --- | --- |
-| Home | `/` | Opening animation, bento grid, photo strip, terminal, pinned highlights, horizontal projects, experience, skills, kind words, contact form |
+| Home | `/` | Opening animation, bento grid, photo strip, terminal, pinned highlights, horizontal projects, open source contributions, experience, skills, kind words, contact form |
 | Projects | `/projects/` | Every project with its cover and links |
 | Talks | `/talks/`, `/talks/<slug>/` | Slide viewer (arrow keys, swipe, fullscreen) and PDF download |
 | Certifications | `/certifications/` | |
@@ -44,6 +44,7 @@ scripts/
   dev.mjs        local preview server with rebuild on change
   check.mjs      checks links, assets and the CSP rules in dist/
   images.py      builds responsive photos and slides (optional, needs Pillow)
+  contributions.mjs  updates the open source list from GitHub (optional)
   maps.mjs       draws the venue maps from OpenStreetMap data (optional)
   walker.py      colours the avatar sprite sheets (optional, needs Pillow)
 netlify/         functions that run next to the site on Netlify
@@ -107,6 +108,12 @@ screenshot in `media/projects/`, run `python3 scripts/images.py projects` and
 use `cover: { image: "projects/<name>" }`. If it lives in a terminal, use
 `cover: { output: { cmd, lines, result } }` with lines it really printed.
 `live` adds a link to a live demo, `demo` one to a video.
+
+### Open source contributions
+
+`npm run contributions` asks GitHub for the pull requests opened in other
+people's repositories and updates `src/data/contributions.json`, merged ones
+first. Run it before a deploy when something was merged or closed.
 
 ### A new talk
 
