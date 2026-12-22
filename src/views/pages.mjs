@@ -257,6 +257,7 @@ export function postPage(post) {
     <p class="crumb"><a href="${u("/blog/")}">${icon("back")} ${t("pages.blog.all")}</a></p>
     ${pageHead({ eyebrow: html`${longDate(post.date)}${post.minutes ? ` · ${t("pages.blog.minutes", post.minutes)}` : ""}`, title: post.title, lead: post.description })}
     ${tags(post.categories)}
+    ${post.banner ? html`<div class="post__banner">${picture(post.banner, { alt: post.bannerAlt, sizes: "(min-width: 820px) 772px, 100vw", eager: true })}</div>` : ""}
     ${post.lang !== lang ? englishNote("pages.blog.englishNote") : ""}
     <article class="prose"${post.lang !== lang ? raw(` lang="${post.lang}"`) : ""}>
       ${raw(post.html)}

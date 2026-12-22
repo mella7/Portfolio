@@ -708,6 +708,16 @@
   color: var(--muted);
 }
 
+/* The banner of an article, as on Medium. */
+.post__banner {
+  margin-bottom: 28px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+}
+.post__banner img {
+  width: 100%;
+}
+
 /* travel: the globe and the country buttons */
 .travel {
   display: grid;

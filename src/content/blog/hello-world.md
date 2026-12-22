@@ -1,6 +1,6 @@
 ---
 title: "Hello, world"
-pubDate: 2026-08-01
+pubDate: 2026-03-01
 description: "The first post on my blog: what I'll be writing about."
 ---
 

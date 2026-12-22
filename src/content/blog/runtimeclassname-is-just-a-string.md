@@ -5,6 +5,8 @@ description: "What really happens between a line in your Pod spec and a sandboxe
 link: "https://medium.com/@mella7/runtimeclassname-is-just-a-string-b7c0a5eb2ee1"
 minutes: 16
 categories: ["kubernetes", "containerd", "gvisor", "urunc", "security"]
+banner: "banners/runtimeclassname-is-just-a-string"
+bannerAlt: "Three stacked layers with one line running from runtimeClassName: urunc down to the last one"
 ---
 
 You add `runtimeClassName: gvisor` to a Pod and assume it now runs in a

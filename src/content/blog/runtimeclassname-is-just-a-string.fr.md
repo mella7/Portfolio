@@ -1,6 +1,7 @@
 ---
 title: "runtimeClassName n'est qu'une chaîne de caractères"
 description: "Ce qui se passe vraiment entre une ligne dans la spec d'un Pod et un conteneur isolé : de l'API server à containerd, au shim, à gVisor et à urunc."
+bannerAlt: "Trois couches empilées, reliées par une ligne qui part de runtimeClassName: urunc et descend jusqu'à la dernière"
 ---
 
 Vous ajoutez `runtimeClassName: gvisor` à un Pod et vous pensez qu'il tourne

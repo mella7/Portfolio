@@ -8,7 +8,7 @@
 Sources (not served):
     media/moments/<name>.<jpg|png|webp>   photos for the slideshow and /moments
     media/projects/<name>.<...>           project screenshots
-    media/banners/<name>.<...>            talk banners, 16:9
+    media/banners/<name>.<...>            talk and article banners
     media/certs/<name>.png                certification badges
     public/talks/slides/<slug>.pdf        talk decks
 

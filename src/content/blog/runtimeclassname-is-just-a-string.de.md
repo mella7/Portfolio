@@ -1,6 +1,7 @@
 ---
 title: "runtimeClassName ist nur ein String"
 description: "Was zwischen einer Zeile in der Pod-Spec und einem abgeschotteten Container wirklich passiert: vom API-Server über containerd und den Shim bis zu gVisor und urunc."
+bannerAlt: "Drei gestapelte Ebenen, eine Linie führt von runtimeClassName: urunc bis zur untersten"
 ---
 
 Man schreibt `runtimeClassName: gvisor` in einen Pod und geht davon aus, dass er

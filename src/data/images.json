@@ -9,6 +9,25 @@
   ],
   "lqip": "data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAAAQBACdASoUAAsAPu1iqU2ppaOiMAgBMB2JbACdMoRwACnai1r612w9OAD+mFVKaaQUvNZ0VhE8oMe9KEiT5ktQRVmYkBOIIdXA+4dizSSYI3JoGLgx79f4F9pvKT6bg1zdfu0gB62lo2RpQAA="
  },
+ "banners/kubernetes-devsecops-platform-aws": {
+  "w": 700,
+  "h": 385,
+  "widths": [
+   480,
+   700
+  ],
+  "lqip": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAABwAwCdASoUAAsAPu1iqU2ppaOiMAgBMB2JZwAAUqtFdwNohsAA/u6iTG8lyLY6qFWunIr54Ch6zEc0tS2t/Nz5kIuQAA=="
+ },
+ "banners/runtimeclassname-is-just-a-string": {
+  "w": 1400,
+  "h": 788,
+  "widths": [
+   480,
+   960,
+   1400
+  ],
+  "lqip": "data:image/webp;base64,UklGRkYAAABXRUJQVlA4IDoAAABwAwCdASoUAAsAPu1iqU2ppaQiMAgBMB2JZwCdACHfjw+0QAAA/vDIsarLF6bVpuIgY/5Vgds0AAAA"
+ },
  "moments/certificate-handover": {
   "w": 1600,
   "h": 2133,

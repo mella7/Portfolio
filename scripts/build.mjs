@@ -147,6 +147,8 @@ function readPost(file, fallback = {}) {
       description: merged.description ?? "",
       date: merged.pubDate,
       link: merged.link,
+      banner: merged.banner,
+      bannerAlt: merged.bannerAlt ?? "",
       categories: Array.isArray(merged.categories) ? merged.categories : [],
       // For an article that lives elsewhere, the length of the note here says
       // nothing about it: `minutes` in the front matter does, or no label.

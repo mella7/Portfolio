@@ -150,6 +150,10 @@ For an article published elsewhere, add `link` (the button under the post) and
 `minutes` (the reading time shown there). The build only works out the reading
 time itself for posts without a `link`.
 
+For a banner above the text, put the picture in `media/banners/`, run
+`python3 scripts/images.py banners`, and add `banner: "banners/<name>"` and
+`bannerAlt` (what it shows, also in the translations) to the front matter.
+
 For the French and German versions, add `<id>.fr.md` and `<id>.de.md` with
 their own `title`, `description` and text; the date, link and categories come
 from the English file.

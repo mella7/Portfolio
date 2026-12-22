@@ -1,6 +1,7 @@
 ---
 title: "Construire une plateforme DevSecOps Kubernetes sécurisée sur AWS"
 description: "Comment j'ai construit une plateforme DevSecOps proche de la production sur EKS avec Terraform, GitHub Actions et ArgoCD : l'architecture, les contrôles de sécurité, et ce que je ferais autrement."
+bannerAlt: "Schéma dessiné à la main du pipeline CI et CD, du code jusqu'au cluster supervisé"
 ---
 
 L'article complet est sur Medium, en anglais. Il décrit de bout en bout la
